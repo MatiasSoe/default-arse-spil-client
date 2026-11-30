@@ -2,7 +2,7 @@ const fs = require("fs/promises");
 const path = require("path");
 const userRepository = require("../Repositories/userRepository");
 const AppError = require("../utils/AppError");
-const { AVATAR_UPLOAD_DIR } = require("../Middelware/uploadAvatar");
+const { AVATAR_UPLOAD_DIR } = require("../Middleware/uploadAvatar");
 
 const toProfile = (user) => ({
     id: user._id,
@@ -32,6 +32,14 @@ exports.getProfile = async (userId) => {
     }
 
     return toProfile(user);
+};
+
+exports.UpdateUser = async (description, userId) => {
+    const updatedUser = await userRepository.updateUser({ description }, userId);
+    if (!updatedUser) {
+        throw new AppError('Karakteren blev ikke opdateret');
+    }
+    return toProfile(updatedUser);
 };
 
 exports.UpdateProfile = async (profileData, userId) => {

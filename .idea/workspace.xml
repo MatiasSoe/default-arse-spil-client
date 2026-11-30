@@ -6,10 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Services/profileService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/profileService.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Validators/profileValidator.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Validators/profileValidator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +30,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -49,61 +55,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000243753808" />
-      <entry key="MS500" value="1.0300214685001035" />
-      <entry key="S2" value="1.4574353733982819" />
-      <entry key="S5" value="1.9834753813112251" />
-      <entry key="S10" value="2.3676168850057735" />
-      <entry key="S30" value="2.7732023781678325" />
-      <entry key="S60" value="3.019401181672093" />
-      <entry key="M2" value="3.4458414999232496" />
-      <entry key="M5" value="5.408225807497409" />
-      <entry key="M10" value="10.132485337450053" />
-      <entry key="M15" value="17.275689549819788" />
-      <entry key="M30" value="46.18251847966867" />
-      <entry key="H1" value="92.40391318191934" />
-      <entry key="H2" value="136.59984660093917" />
-      <entry key="H4" value="167.67257871731516" />
-      <entry key="D1" value="199.78072703182573" />
-      <entry key="W1" value="205.95104677415446" />
+      <entry key="MS100" value="1.0000000259587287" />
+      <entry key="MS500" value="1.1452554785373745" />
+      <entry key="S2" value="5.996620912922396" />
+      <entry key="S5" value="16.65108221398237" />
+      <entry key="S10" value="26.811653797516342" />
+      <entry key="S30" value="38.605509128166375" />
+      <entry key="S60" value="42.54848317821682" />
+      <entry key="M2" value="45.41381457452213" />
+      <entry key="M5" value="64.46928810812058" />
+      <entry key="M10" value="102.36787536084964" />
+      <entry key="M15" value="130.0348469034357" />
+      <entry key="M30" value="185.78578784076146" />
+      <entry key="H1" value="251.8524130512682" />
+      <entry key="H2" value="312.5343509130979" />
+      <entry key="H4" value="355.5907895823234" />
+      <entry key="D1" value="400.74434585294415" />
+      <entry key="W1" value="409.50744540067166" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.698999721329808E-16" />
-      <entry key="MS500" value="9.72509524506307E-4" />
-      <entry key="S2" value="0.17659299241113827" />
-      <entry key="S5" value="0.49979209908060945" />
-      <entry key="S10" value="0.706959757751889" />
-      <entry key="S30" value="0.8908370633004842" />
-      <entry key="S60" value="0.9441551203260904" />
-      <entry key="M2" value="0.9916472892252896" />
-      <entry key="M5" value="1.317846761738865" />
-      <entry key="M10" value="1.946272143232905" />
-      <entry key="M15" value="2.3894707938825563" />
-      <entry key="M30" value="3.181065314544433" />
-      <entry key="H1" value="4.022170267488652" />
-      <entry key="H2" value="4.775564725664622" />
-      <entry key="H4" value="5.309834838900966" />
-      <entry key="D1" value="5.871987215911516" />
-      <entry key="W1" value="5.981361668910707" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.0365895106772765E-176" />
+      <entry key="S5" value="4.03871050421239E-71" />
+      <entry key="S10" value="6.355084975208746E-36" />
+      <entry key="S30" value="1.852282259263505E-12" />
+      <entry key="S60" value="1.3614377781147124E-6" />
+      <entry key="M2" value="0.0011907880054103529" />
+      <entry key="M5" value="0.08946554311029833" />
+      <entry key="M10" value="0.5071063060184093" />
+      <entry key="M15" value="0.9747622226594381" />
+      <entry key="M30" value="2.0317537394726957" />
+      <entry key="H1" value="3.2144723324078095" />
+      <entry key="H2" value="4.269228068002022" />
+      <entry key="H4" value="5.0204578223820295" />
+      <entry key="D1" value="5.817398569058656" />
+      <entry key="W1" value="5.973386202119436" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.590490289673677E-8" />
-      <entry key="MS500" value="0.06302674547642652" />
-      <entry key="S2" value="0.9684829096134822" />
-      <entry key="S5" value="2.013865083792593" />
-      <entry key="S10" value="2.7539844808000034" />
-      <entry key="S30" value="3.52560464247238" />
-      <entry key="S60" value="3.88804146048629" />
-      <entry key="M2" value="4.395758140168145" />
-      <entry key="M5" value="6.700305485972543" />
-      <entry key="M10" value="12.05627974415192" />
-      <entry key="M15" value="19.645005704576448" />
-      <entry key="M30" value="49.348812891186334" />
-      <entry key="H1" value="96.41662417500719" />
-      <entry key="H2" value="141.3699198086113" />
-      <entry key="H4" value="172.97942773164942" />
-      <entry key="D1" value="205.6521775697546" />
-      <entry key="W1" value="211.93233073118833" />
+      <entry key="MS100" value="0.9395227731405896" />
+      <entry key="MS500" value="1.130299425353636" />
+      <entry key="S2" value="5.968527120889676" />
+      <entry key="S5" value="16.61549576964216" />
+      <entry key="S10" value="26.782167295763774" />
+      <entry key="S30" value="38.59121135409168" />
+      <entry key="S60" value="42.54059514066382" />
+      <entry key="M2" value="45.41076320438265" />
+      <entry key="M5" value="64.55482959810664" />
+      <entry key="M10" value="102.86757542513843" />
+      <entry key="M15" value="131.00015353845177" />
+      <entry key="M30" value="187.80734703534102" />
+      <entry key="H1" value="255.05889871141235" />
+      <entry key="H2" value="316.79844288275973" />
+      <entry key="H4" value="360.6083073163095" />
+      <entry key="D1" value="406.5611927184559" />
+      <entry key="W1" value="415.4807511223395" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -144,7 +150,7 @@
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;Issue-#10-Profil---Opret-profil-ændrings-side&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Issue-#11-Profil---Indsæt-af-profil-billede&quot;,
     &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;24.21.0&quot;,
     &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;24.19.2&quot;,
     &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
