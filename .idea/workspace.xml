@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
+    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Tilføjet frontend til vising af brugersn bibliotek">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/user-routes.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/test/user-routes.test.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controllers/accountController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/accountController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/user-routes.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/test/user-routes.test.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -164,7 +165,7 @@
     "ts.external.directory.path": "C:\\Users\\Coffee\\AppData\\Local\\Programs\\WebStorm\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
 }]]></component>
-  <component name="RunManager" selected="Vitest.creditTest.test.mjs">
+  <component name="RunManager" selected="Node.js.server.js">
     <configuration name="account-routes.test.js" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
@@ -203,10 +204,10 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Node.js.server.js" />
         <item itemvalue="Vitest.creditTest.test.mjs" />
         <item itemvalue="Vitest.account-routes.test.js" />
         <item itemvalue="Vitest.user-routes.test.mjs" />
-        <item itemvalue="Node.js.server.js" />
         <item itemvalue="Node.js.seedGames.js" />
       </list>
     </recent_temporary>
@@ -277,7 +278,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795685146003</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Tilføjet frontend til vising af brugersn bibliotek">
+      <option name="closed" value="true" />
+      <created>1796038867790</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1796038867790</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -288,6 +297,7 @@
     <MESSAGE value="REST-endpoints data" />
     <MESSAGE value="Mere Readme.md changes" />
     <MESSAGE value="Mere Readme.md changes med json" />
-    <option name="LAST_COMMIT_MESSAGE" value="Mere Readme.md changes med json" />
+    <MESSAGE value="Tilføjet frontend til vising af brugersn bibliotek" />
+    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet frontend til vising af brugersn bibliotek" />
   </component>
 </project>

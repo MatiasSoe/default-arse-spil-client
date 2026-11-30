@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.log(data);
 
-            window.location.href = "/library/";
+            window.location.href = "/store/";
 
         } catch (error) {
             console.error(error);
