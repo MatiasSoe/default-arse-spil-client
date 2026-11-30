@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const morgan = require("morgan");
 const cookieParser = require('cookie-parser');
@@ -22,6 +23,7 @@ app.use('/api/profile', profileRoutes);
 app.use('/store', storeRoutes);
 
 
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 app.use(express.static("public/static"))
 app.use(express.static("public"));
 

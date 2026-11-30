@@ -40,6 +40,15 @@ exports.handleUpdateProfile = async (req, res, next) => {
     }
 };
 
+exports.handleUploadAvatar = async (req, res, next) => {
+    try {
+        const profile = await profileService.updateAvatar(req.auth.userId, req.file);
+        res.status(200).json({ profile });
+    } catch (error) {
+        next(error);
+    }
+};
+
 exports.handleGetMyGames = async (req, res, next) => {
     try {
         const search = req.validatedQuery ? req.validatedQuery.search : req.query.search;
@@ -49,3 +58,5 @@ exports.handleGetMyGames = async (req, res, next) => {
         next(error);
     }
 };
+
+//ikke nogen generel update metode endnu
