@@ -1,8 +1,14 @@
 const loadGameInfo = async () => {
 
-    const id = new URLSearchParams(window.location.search).get('id');
-
     try {
+        const match = window.location.pathname.match(/^\/store\/game\/([^/]+)\/?$/);
+
+        if (!match) {
+            throw new Error('Game ID mangler i URL');
+        }
+
+        const id = decodeURIComponent(match[1]);
+
         if (!id) {
             throw new Error('Game ID mangler i URL');
         }

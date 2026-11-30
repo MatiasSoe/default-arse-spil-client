@@ -47,7 +47,7 @@ const loadStoreGames = async () => {
         if (!button) return;
 
         window.location.href =
-            `/gameInfo.html?id=${encodeURIComponent(button.dataset.id)}`;
+            `/store/game/${encodeURIComponent(button.dataset.id)}`;
     });
 }
 
