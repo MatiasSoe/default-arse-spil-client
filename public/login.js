@@ -27,8 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             console.log(data);
 
-            // Redirect til store for nu
-            window.location.href = "/store/";
+            window.location.href = "/library/";
 
         } catch (error) {
             console.error(error);

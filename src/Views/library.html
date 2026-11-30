@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAMP - Mit Bibliotek</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/library.js" defer></script>
+    <script src="/logout.js" defer></script>
+</head>
+<body>
+
+<header class="top-header">
+    <a href="/library/" class="logo">
+        <span class="logo-circles"></span>
+        <span class="logo-text">DAMP</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/library/" class="nav-link active">Bibliotek</a>
+        <a href="/store/" class="nav-link">Store</a>
+        <a href="/profile/" class="nav-link">Profil</a>
+        <button class="btn btn-secondary" id="logout-button">Log ud</button>
+    </nav>
+</header>
+
+<main class="main-container">
+    <section class="library-header">
+        <div class="library-title-group">
+            <h1 class="library-title">MIT BIBLIOTEK</h1>
+            <span id="library-count" class="library-count"></span>
+        </div>
+
+        <form id="library-search-form" class="library-search-form" role="search">
+            <input
+                type="search"
+                id="library-search-input"
+                class="library-search-input"
+                placeholder="Søg efter spil i dit bibliotek..."
+                maxlength="100"
+                autocomplete="off"
+                aria-label="Søg efter spil i dit bibliotek"
+            >
+            <button type="button" id="library-search-clear" class="btn btn-secondary hidden">
+                Nulstil
+            </button>
+            <button type="submit" class="btn btn-primary">
+                Søg
+            </button>
+        </form>
+    </section>
+
+    <p id="library-status" class="library-status" role="status" aria-live="polite"></p>
+
+    <section id="library-grid" class="library-grid" aria-label="Dine spil"></section>
+
+    <section id="library-empty" class="library-empty-state hidden">
+        <h2 id="library-empty-title">Dit bibliotek er tomt</h2>
+        <p id="library-empty-text">Udforsk Game-Store for at finde dine næste favoritspil.</p>
+        <div class="library-empty-actions">
+            <a id="library-store-link" href="/store/" class="btn btn-primary">Gå til Game-Store</a>
+            <button id="library-reset-btn" type="button" class="btn btn-secondary hidden">
+                Vis alle spil
+            </button>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>
