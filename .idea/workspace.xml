@@ -6,11 +6,12 @@
   <component name="ChangeListManager">
     <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Views/gameInfo.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/Views/gameInfo.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Views/profile.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/Views/profile.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Views/store.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/Views/store.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/app.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,61 +56,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000259587287" />
-      <entry key="MS500" value="1.1452554785373745" />
-      <entry key="S2" value="5.996620912922396" />
-      <entry key="S5" value="16.65108221398237" />
-      <entry key="S10" value="26.811653797516342" />
-      <entry key="S30" value="38.605509128166375" />
-      <entry key="S60" value="42.54848317821682" />
-      <entry key="M2" value="45.41381457452213" />
-      <entry key="M5" value="64.46928810812058" />
-      <entry key="M10" value="102.36787536084964" />
-      <entry key="M15" value="130.0348469034357" />
-      <entry key="M30" value="185.78578784076146" />
-      <entry key="H1" value="251.8524130512682" />
-      <entry key="H2" value="312.5343509130979" />
-      <entry key="H4" value="355.5907895823234" />
-      <entry key="D1" value="400.74434585294415" />
-      <entry key="W1" value="409.50744540067166" />
+      <entry key="MS100" value="1.7222964703714208" />
+      <entry key="MS500" value="3.836745464418002" />
+      <entry key="S2" value="12.191695478015161" />
+      <entry key="S5" value="26.28343827539482" />
+      <entry key="S10" value="48.43765036135156" />
+      <entry key="S30" value="117.09226486270514" />
+      <entry key="S60" value="167.21291986526566" />
+      <entry key="M2" value="206.28456318896627" />
+      <entry key="M5" value="251.01330852610278" />
+      <entry key="M10" value="297.9953540286182" />
+      <entry key="M15" value="329.39785815060895" />
+      <entry key="M30" value="389.7600572350857" />
+      <entry key="H1" value="458.8407019683215" />
+      <entry key="H2" value="521.5715890681329" />
+      <entry key="H4" value="565.9474523025666" />
+      <entry key="D1" value="612.4421527281532" />
+      <entry key="W1" value="621.4634902185107" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0365895106772765E-176" />
-      <entry key="S5" value="4.03871050421239E-71" />
-      <entry key="S10" value="6.355084975208746E-36" />
-      <entry key="S30" value="1.852282259263505E-12" />
-      <entry key="S60" value="1.3614377781147124E-6" />
-      <entry key="M2" value="0.0011907880054103529" />
-      <entry key="M5" value="0.08946554311029833" />
-      <entry key="M10" value="0.5071063060184093" />
-      <entry key="M15" value="0.9747622226594381" />
-      <entry key="M30" value="2.0317537394726957" />
-      <entry key="H1" value="3.2144723324078095" />
-      <entry key="H2" value="4.269228068002022" />
-      <entry key="H4" value="5.0204578223820295" />
-      <entry key="D1" value="5.817398569058656" />
-      <entry key="W1" value="5.973386202119436" />
+      <entry key="S2" value="2.5819871824776307E-188" />
+      <entry key="S5" value="9.221076664907836E-76" />
+      <entry key="S10" value="3.0366225753141994E-38" />
+      <entry key="S30" value="3.1198256090309765E-13" />
+      <entry key="S60" value="5.587394980083046E-7" />
+      <entry key="M2" value="7.628519123848998E-4" />
+      <entry key="M5" value="0.07486832515875974" />
+      <entry key="M10" value="0.4638955096712929" />
+      <entry key="M15" value="0.918571136062205" />
+      <entry key="M30" value="1.9723233681039913" />
+      <entry key="H1" value="3.1671105161468596" />
+      <entry key="H2" value="4.237660098733903" />
+      <entry key="H4" value="5.001861987644191" />
+      <entry key="D1" value="5.813801728474368" />
+      <entry key="W1" value="5.972858449942591" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227731405896" />
-      <entry key="MS500" value="1.130299425353636" />
-      <entry key="S2" value="5.968527120889676" />
-      <entry key="S5" value="16.61549576964216" />
-      <entry key="S10" value="26.782167295763774" />
-      <entry key="S30" value="38.59121135409168" />
-      <entry key="S60" value="42.54059514066382" />
-      <entry key="M2" value="45.41076320438265" />
-      <entry key="M5" value="64.55482959810664" />
-      <entry key="M10" value="102.86757542513843" />
-      <entry key="M15" value="131.00015353845177" />
-      <entry key="M30" value="187.80734703534102" />
-      <entry key="H1" value="255.05889871141235" />
-      <entry key="H2" value="316.79844288275973" />
-      <entry key="H4" value="360.6083073163095" />
-      <entry key="D1" value="406.5611927184559" />
-      <entry key="W1" value="415.4807511223395" />
+      <entry key="MS100" value="1.6124765045515579" />
+      <entry key="MS500" value="3.7693834515833977" />
+      <entry key="S2" value="12.134093626433279" />
+      <entry key="S5" value="26.231231862741254" />
+      <entry key="S10" value="48.388709198408854" />
+      <entry key="S30" value="117.05368875011133" />
+      <entry key="S60" value="167.1855431105349" />
+      <entry key="M2" value="206.26843741184973" />
+      <entry key="M5" value="251.0786189112349" />
+      <entry key="M10" value="298.4492265029265" />
+      <entry key="M15" value="330.3053281070315" />
+      <entry key="M30" value="391.72137601360254" />
+      <entry key="H1" value="461.99938610000436" />
+      <entry key="H2" value="525.8038715314453" />
+      <entry key="H4" value="570.9462451285212" />
+      <entry key="D1" value="618.2553797383035" />
+      <entry key="W1" value="627.4362648578542" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -150,7 +151,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "Issue#21-Søg-i-bibliotek-baseret-på-navn",
+    "git-widget-placeholder": "Issue-#43-Bibliotek---Frontend",
     "javascript.nodejs.core.library.configured.version": "24.21.0",
     "javascript.nodejs.core.library.typings.version": "24.19.2",
     "javascript.preferred.runtime.type.id": "node",

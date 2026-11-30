@@ -1,8 +1,15 @@
-const AppError = require("../utils/AppError")
+const multer = require("multer");
+const AppError = require("../utils/AppError");
 
 function errorHandler(err, _req, res, _next){
     if (err instanceof AppError){
         return res.status(err.status).json({error: err.message})
+    }
+    if (err instanceof multer.MulterError) {
+        if (err.code === 'LIMIT_FILE_SIZE') {
+            return res.status(400).json({ error: 'Filen er for stor (maks 2 MB)' });
+        }
+        return res.status(400).json({ error: 'Ugyldig filupload' });
     }
     // Handle specific Mongoose errors
     // Duplicate key error (e.g., unique constraint violation)
