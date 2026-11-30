@@ -3,14 +3,15 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
+  <component name="BackgroundAgentGlobalSettings">
+    <option name="selectedModelId" value="gpt-5.3-codex" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/test.test.js" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +21,7 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_C:/Users/Coffee/WebstormProjects/default-arse-spil-client" value="3MgV7jhxH9fuPb2Gr2LqlFTOSaZ" />
+      <entry key="_C:/Users/laupe/WebstormProjects/default-arse-spil-client" value="3Moq0W3WdjnH97YyA9A6jEkiGyS" />
     </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
@@ -46,7 +48,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/MatiasSoe/default-arse-spil-client.git&quot;,
-    &quot;accountId&quot;: &quot;ebf74e96-64db-48f2-b386-97706ceee21b&quot;
+    &quot;accountId&quot;: &quot;cfef5059-6a75-46d2-863d-d0fbd6728601&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -55,61 +57,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000259587287" />
-      <entry key="MS500" value="1.1452554785373745" />
-      <entry key="S2" value="5.996620912922396" />
-      <entry key="S5" value="16.65108221398237" />
-      <entry key="S10" value="26.811653797516342" />
-      <entry key="S30" value="38.605509128166375" />
-      <entry key="S60" value="42.54848317821682" />
-      <entry key="M2" value="45.41381457452213" />
-      <entry key="M5" value="64.46928810812058" />
-      <entry key="M10" value="102.36787536084964" />
-      <entry key="M15" value="130.0348469034357" />
-      <entry key="M30" value="185.78578784076146" />
-      <entry key="H1" value="251.8524130512682" />
-      <entry key="H2" value="312.5343509130979" />
-      <entry key="H4" value="355.5907895823234" />
-      <entry key="D1" value="400.74434585294415" />
-      <entry key="W1" value="409.50744540067166" />
+      <entry key="MS100" value="1.281569040820376" />
+      <entry key="MS500" value="2.861724815089683" />
+      <entry key="S2" value="4.2476745357974774" />
+      <entry key="S5" value="4.674999680759193" />
+      <entry key="S10" value="4.833164351821566" />
+      <entry key="S30" value="4.943392466536723" />
+      <entry key="S60" value="4.971798065674848" />
+      <entry key="M2" value="5.127077015665758" />
+      <entry key="M5" value="13.022900927951923" />
+      <entry key="M10" value="44.38064576153713" />
+      <entry key="M15" value="77.14265773400584" />
+      <entry key="M30" value="152.01376791248558" />
+      <entry key="H1" value="240.47075978420568" />
+      <entry key="H2" value="321.64422147235996" />
+      <entry key="H4" value="379.90986096454236" />
+      <entry key="D1" value="441.8170561580286" />
+      <entry key="W1" value="453.93303647068467" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.0365895106772765E-176" />
-      <entry key="S5" value="4.03871050421239E-71" />
-      <entry key="S10" value="6.355084975208746E-36" />
-      <entry key="S30" value="1.852282259263505E-12" />
-      <entry key="S60" value="1.3614377781147124E-6" />
-      <entry key="M2" value="0.0011907880054103529" />
-      <entry key="M5" value="0.08946554311029833" />
-      <entry key="M10" value="0.5071063060184093" />
-      <entry key="M15" value="0.9747622226594381" />
-      <entry key="M30" value="2.0317537394726957" />
-      <entry key="H1" value="3.2144723324078095" />
-      <entry key="H2" value="4.269228068002022" />
-      <entry key="H4" value="5.0204578223820295" />
-      <entry key="D1" value="5.817398569058656" />
-      <entry key="W1" value="5.973386202119436" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="2.2082095653377008E-138" />
+      <entry key="S10" value="1.4860045643731058E-69" />
+      <entry key="S30" value="1.1411430624329168E-23" />
+      <entry key="S60" value="3.3792028368461477E-12" />
+      <entry key="M2" value="1.8760425454454942E-6" />
+      <entry key="M5" value="0.006770474323836742" />
+      <entry key="M10" value="0.13950207179512802" />
+      <entry key="M15" value="0.4123061256067179" />
+      <entry key="M30" value="1.3213918277009775" />
+      <entry key="H1" value="2.592328093770674" />
+      <entry key="H2" value="3.833888632197506" />
+      <entry key="H4" value="4.757605104522104" />
+      <entry key="D1" value="5.765491433500011" />
+      <entry key="W1" value="5.96574278459848" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9395227731405896" />
-      <entry key="MS500" value="1.130299425353636" />
-      <entry key="S2" value="5.968527120889676" />
-      <entry key="S5" value="16.61549576964216" />
-      <entry key="S10" value="26.782167295763774" />
-      <entry key="S30" value="38.59121135409168" />
-      <entry key="S60" value="42.54059514066382" />
-      <entry key="M2" value="45.41076320438265" />
-      <entry key="M5" value="64.55482959810664" />
-      <entry key="M10" value="102.86757542513843" />
-      <entry key="M15" value="131.00015353845177" />
-      <entry key="M30" value="187.80734703534102" />
-      <entry key="H1" value="255.05889871141235" />
-      <entry key="H2" value="316.79844288275973" />
-      <entry key="H4" value="360.6083073163095" />
-      <entry key="D1" value="406.5611927184559" />
-      <entry key="W1" value="415.4807511223395" />
+      <entry key="MS100" value="1.167544542066514" />
+      <entry key="MS500" value="2.782382699421456" />
+      <entry key="S2" value="4.207397954534138" />
+      <entry key="S5" value="4.6560368159613255" />
+      <entry key="S10" value="4.823139996183686" />
+      <entry key="S30" value="4.939923406368006" />
+      <entry key="S60" value="4.97004708019045" />
+      <entry key="M2" value="5.1261834315295305" />
+      <entry key="M5" value="13.028852197566573" />
+      <entry key="M10" value="44.51762978664859" />
+      <entry key="M15" value="77.55053618573595" />
+      <entry key="M30" value="153.3282329767528" />
+      <entry key="H1" value="243.05647049592736" />
+      <entry key="H2" value="325.4734012317818" />
+      <entry key="H4" value="384.66462942039334" />
+      <entry key="D1" value="447.5819920689623" />
+      <entry key="W1" value="459.89869762079354" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -120,13 +122,12 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="ensembleEnabled" value="true" />
-        <option name="ensembleTierId" value="balance" />
-        <option name="modeId" value="Ask" />
+        <option name="fusionEnabled" value="false" />
+        <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="ensemble" />
+            <option name="modelValue" value="gpt-5.3-codex" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -148,11 +149,18 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Vitest.account routes.executor": "Run",
+    "Vitest.account-routes.test.js.executor": "Run",
+    "Vitest.error and validation middleware.executor": "Run",
+    "Vitest.error-and-validation.test.js.executor": "Run",
+    "Vitest.user routes.executor": "Run",
+    "Vitest.user-routes.test.js.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "Issue#21-Søg-i-bibliotek-baseret-på-navn",
+    "git-widget-placeholder": "Brugeroperationer-Test",
+    "ignore.virus.scanning.warn.message": "true",
     "javascript.nodejs.core.library.configured.version": "24.21.0",
-    "javascript.nodejs.core.library.typings.version": "24.19.2",
+    "javascript.nodejs.core.library.typings.version": "24.19.4",
     "javascript.preferred.runtime.type.id": "node",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -160,12 +168,52 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "C:/Users/Matia/AppData/Roaming/JetBrains/WebStorm2026.2/node/versions/24.21.0/node",
+    "nodejs_interpreter_path": "C:/Users/laupe/AppData/Roaming/JetBrains/WebStorm2026.2/node/versions/24.21.0/node",
     "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "C:\\Users\\Coffee\\AppData\\Local\\Programs\\WebStorm\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
+    "settings.editor.selected.configurable": "configurable.group.ai",
+    "ts.external.directory.path": "C:\\Users\\laupe\\AppData\\Local\\Programs\\WebStorm\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
 }]]></component>
-  <component name="RunManager" selected="Node.js.server.js">
+  <component name="RunManager" selected="Vitest.user routes">
+    <configuration name="account routes" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/routes/account-routes.test.js" />
+      <test-names>
+        <test-name value="account routes" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="error and validation middleware" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/middleware/error-and-validation.test.js" />
+      <test-names>
+        <test-name value="error and validation middleware" />
+      </test-names>
+      <method v="2" />
+    </configuration>
+    <configuration name="user routes" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="SUITE" />
+      <test-file value="$PROJECT_DIR$/test/routes/user-routes.test.js" />
+      <test-names>
+        <test-name value="user routes" />
+      </test-names>
+      <method v="2" />
+    </configuration>
     <configuration name="seedGames.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/FillDatabaseWithGames/seedGames.js" working-dir="$PROJECT_DIR$/FillDatabaseWithGames">
       <method v="2" />
     </configuration>
@@ -174,6 +222,9 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Vitest.user routes" />
+        <item itemvalue="Vitest.error and validation middleware" />
+        <item itemvalue="Vitest.account routes" />
         <item itemvalue="Node.js.server.js" />
         <item itemvalue="Node.js.seedGames.js" />
       </list>
@@ -182,7 +233,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
       </set>
     </attachedChunks>
   </component>
@@ -196,6 +247,11 @@
       <workItem from="1794823568324" duration="5230000" />
       <workItem from="1795084392323" duration="217000" />
       <workItem from="1795426202193" duration="764000" />
+      <workItem from="1796027046257" duration="2430000" />
+      <workItem from="1796030756420" duration="690000" />
+      <workItem from="1796031551099" duration="1551000" />
+      <workItem from="1796033223561" duration="1070000" />
+      <workItem from="1796034679877" duration="1726000" />
     </task>
     <task id="LOCAL-00001" summary="Opsat struktur">
       <option name="closed" value="true" />
