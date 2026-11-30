@@ -1,4 +1,6 @@
-require('dotenv').config();
+require('dotenv').config({
+    path: require('node:path').resolve(__dirname, '..', '.env')
+});
 const mongoose = require('mongoose');
 const migrateGameIds = require('./gameIdMigration');
 
