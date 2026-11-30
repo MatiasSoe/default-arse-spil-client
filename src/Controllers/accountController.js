@@ -43,3 +43,4 @@ exports.handleCurrentUser = async (req, res, next) => {
         next(error);
     }
 };
+
