@@ -29,7 +29,13 @@ const loadGameInfo = async () => {
         document.getElementById('game-publisher').textContent = game.publisher;
         document.getElementById('game-developer').textContent = game.developer;
         document.getElementById('game-release-date').textContent = game.release_date;
-        document.getElementById('game-price').textContent = `${game.price || 150} credits`;
+        const priceElement = document.getElementById('game-price');
+        priceElement.textContent = game.price === 0
+            ? 'Gratis'
+            : game.price == null
+                ? 'Pris mangler'
+                : `${game.price} credits`;
+        priceElement.classList.toggle('free-price', game.price === 0);
     } catch (err) {
         console.error('Fejl ved indlæsning af store:', err);
         alert(err);

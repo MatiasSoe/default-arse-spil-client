@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const gameSchema = new mongoose.Schema({
-    id: { type: Number, required: true, unique: true },
+    externalId: { type: Number, unique: true, sparse: true },
     title: { type: String, required: true },
     thumbnail: { type: String, required: true },
     short_description: String,
@@ -14,6 +14,5 @@ const gameSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model('Game', gameSchema);
-
 
 
