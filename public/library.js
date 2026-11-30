@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 storeLinkEl.classList.add('hidden');
                 resetBtnEl.classList.remove('hidden');
             } else {
-                emptyTitleEl.textContent = 'Dit bibliotek er tomt endnu';
+                emptyTitleEl.textContent = 'Dit bibliotek er tomt';
                 emptyTextEl.textContent = 'Køb dine første spil i Game-Store, så dukker de op her.';
                 storeLinkEl.classList.remove('hidden');
                 resetBtnEl.classList.add('hidden');
