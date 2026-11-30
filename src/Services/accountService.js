@@ -8,6 +8,7 @@ const toSafeUser = (user) => ({
     id: user._id,
     username: user.username,
     email: user.email,
+    credits: user.credits,
     imageUrl: user.imageUrl,
     description: user.description ?? ''
 });
@@ -25,7 +26,8 @@ exports.register = async ({ username, email, password }) => {
     const newUser = await userRepository.createUser({
         username: username.trim(),
         email: normalizedEmail,
-        password: hashedPassword
+        password: hashedPassword,
+        credits: 0
     });
 
     if (!newUser) {
@@ -64,3 +66,35 @@ exports.getAuthenticatedUser = async (userId) => {
 
     return toSafeUser(user);
 };
+
+exports.addCredits = async (userId, amount) => {
+    await exports.getAuthenticatedUser(userId); // Tjek, at brugeren findes
+
+    if (amount < 0) {
+        throw new AppError("Credits must be a positive whole number", 401);
+    }
+
+    const updatedUser = await userRepository.addCredits(userId, amount);
+    if (!updatedUser) {
+        throw new AppError('Brugeren findes ikke længere', 401);
+    }
+    return toSafeUser(updatedUser);
+};
+
+exports.spendCredits = async (userId, amount) => {
+    const user = await exports.getAuthenticatedUser(userId); // Tjek, at brugeren findes
+
+    if (amount < 0) {
+        throw new AppError("Cannot spend negative credits", 401);
+    }
+
+    if (user.credits < amount) {
+        throw new AppError("Insufficient credits to spend", 401);
+    }
+
+    const updatedUser = await userRepository.spendCredits(userId, amount);
+    if (!updatedUser) {
+        throw new AppError('Brugeren findes ikke længere', 401);
+    }
+    return toSafeUser(updatedUser);
+}
