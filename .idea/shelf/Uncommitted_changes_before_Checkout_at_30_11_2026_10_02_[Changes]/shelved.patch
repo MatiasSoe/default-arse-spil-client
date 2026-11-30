@@ -1,0 +1,207 @@
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"AutoImportSettings\">\r\n    <option name=\"autoReloadType\" value=\"SELECTIVE\" />\r\n  </component>\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"9a1c5227-53c3-4f15-950e-e687b63a8a66\" name=\"Changes\" comment=\"Mere Readme.md changes med json\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/workspace.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/workspace.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/README.md\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/README.md\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/Controllers/profileController.js\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/Controllers/profileController.js\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/Repositories/userGameRepository.js\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/Repositories/userGameRepository.js\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/Routes/profileRoutes.js\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/Routes/profileRoutes.js\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/src/Services/libraryService.js\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/src/Services/libraryService.js\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"CopilotPersistence\">\r\n    <persistenceIdMap>\r\n      <entry key=\"_C:/Users/Coffee/WebstormProjects/default-arse-spil-client\" value=\"3MgV7jhxH9fuPb2Gr2LqlFTOSaZ\" />\r\n    </persistenceIdMap>\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"JavaScript File\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_BRANCH_BY_REPOSITORY\">\r\n      <map>\r\n        <entry key=\"$PROJECT_DIR$\" value=\"master\" />\r\n      </map>\r\n    </option>\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"GitHubPullRequestSearchHistory\">{\r\n  &quot;lastFilter&quot;: {\r\n    &quot;state&quot;: &quot;OPEN&quot;,\r\n    &quot;assignee&quot;: &quot;MatiasSoe&quot;\r\n  }\r\n}</component>\r\n  <component name=\"GithubPullRequestsUISettings\">{\r\n  &quot;selectedUrlAndAccountId&quot;: {\r\n    &quot;url&quot;: &quot;https://github.com/MatiasSoe/default-arse-spil-client.git&quot;,\r\n    &quot;accountId&quot;: &quot;ebf74e96-64db-48f2-b386-97706ceee21b&quot;\r\n  }\r\n}</component>\r\n  <component name=\"McpProjectServerCommands\">\r\n    <commands />\r\n    <urls />\r\n  </component>\r\n  <component name=\"NextEditCompletionFeaturesState\">\r\n    <decayedCancelled>\r\n      <entry key=\"MS100\" value=\"1.0000000259587287\" />\r\n      <entry key=\"MS500\" value=\"1.1452554785373745\" />\r\n      <entry key=\"S2\" value=\"5.996620912922396\" />\r\n      <entry key=\"S5\" value=\"16.65108221398237\" />\r\n      <entry key=\"S10\" value=\"26.811653797516342\" />\r\n      <entry key=\"S30\" value=\"38.605509128166375\" />\r\n      <entry key=\"S60\" value=\"42.54848317821682\" />\r\n      <entry key=\"M2\" value=\"45.41381457452213\" />\r\n      <entry key=\"M5\" value=\"64.46928810812058\" />\r\n      <entry key=\"M10\" value=\"102.36787536084964\" />\r\n      <entry key=\"M15\" value=\"130.0348469034357\" />\r\n      <entry key=\"M30\" value=\"185.78578784076146\" />\r\n      <entry key=\"H1\" value=\"251.8524130512682\" />\r\n      <entry key=\"H2\" value=\"312.5343509130979\" />\r\n      <entry key=\"H4\" value=\"355.5907895823234\" />\r\n      <entry key=\"D1\" value=\"400.74434585294415\" />\r\n      <entry key=\"W1\" value=\"409.50744540067166\" />\r\n    </decayedCancelled>\r\n    <decayedSelected>\r\n      <entry key=\"MS100\" value=\"0.0\" />\r\n      <entry key=\"MS500\" value=\"0.0\" />\r\n      <entry key=\"S2\" value=\"1.0365895106772765E-176\" />\r\n      <entry key=\"S5\" value=\"4.03871050421239E-71\" />\r\n      <entry key=\"S10\" value=\"6.355084975208746E-36\" />\r\n      <entry key=\"S30\" value=\"1.852282259263505E-12\" />\r\n      <entry key=\"S60\" value=\"1.3614377781147124E-6\" />\r\n      <entry key=\"M2\" value=\"0.0011907880054103529\" />\r\n      <entry key=\"M5\" value=\"0.08946554311029833\" />\r\n      <entry key=\"M10\" value=\"0.5071063060184093\" />\r\n      <entry key=\"M15\" value=\"0.9747622226594381\" />\r\n      <entry key=\"M30\" value=\"2.0317537394726957\" />\r\n      <entry key=\"H1\" value=\"3.2144723324078095\" />\r\n      <entry key=\"H2\" value=\"4.269228068002022\" />\r\n      <entry key=\"H4\" value=\"5.0204578223820295\" />\r\n      <entry key=\"D1\" value=\"5.817398569058656\" />\r\n      <entry key=\"W1\" value=\"5.973386202119436\" />\r\n    </decayedSelected>\r\n    <decayedShown>\r\n      <entry key=\"MS100\" value=\"0.9395227731405896\" />\r\n      <entry key=\"MS500\" value=\"1.130299425353636\" />\r\n      <entry key=\"S2\" value=\"5.968527120889676\" />\r\n      <entry key=\"S5\" value=\"16.61549576964216\" />\r\n      <entry key=\"S10\" value=\"26.782167295763774\" />\r\n      <entry key=\"S30\" value=\"38.59121135409168\" />\r\n      <entry key=\"S60\" value=\"42.54059514066382\" />\r\n      <entry key=\"M2\" value=\"45.41076320438265\" />\r\n      <entry key=\"M5\" value=\"64.55482959810664\" />\r\n      <entry key=\"M10\" value=\"102.86757542513843\" />\r\n      <entry key=\"M15\" value=\"131.00015353845177\" />\r\n      <entry key=\"M30\" value=\"187.80734703534102\" />\r\n      <entry key=\"H1\" value=\"255.05889871141235\" />\r\n      <entry key=\"H2\" value=\"316.79844288275973\" />\r\n      <entry key=\"H4\" value=\"360.6083073163095\" />\r\n      <entry key=\"D1\" value=\"406.5611927184559\" />\r\n      <entry key=\"W1\" value=\"415.4807511223395\" />\r\n    </decayedShown>\r\n  </component>\r\n  <component name=\"ProjectColorInfo\">{\r\n  &quot;associatedIndex&quot;: 6,\r\n  &quot;fromUser&quot;: false\r\n}</component>\r\n  <component name=\"ProjectId\" id=\"3MBUgmB7kiZXH3DGeNW5JLZhV4S\" />\r\n  <component name=\"ProjectSessionTemplates\">\r\n    <option name=\"panelTemplate\">\r\n      <template>\r\n        <option name=\"ensembleEnabled\" value=\"true\" />\r\n        <option name=\"ensembleTierId\" value=\"balance\" />\r\n        <option name=\"modeId\" value=\"Ask\" />\r\n        <option name=\"model\">\r\n          <model>\r\n            <option name=\"modelType\" value=\"builtin_id\" />\r\n            <option name=\"modelValue\" value=\"ensemble\" />\r\n          </model>\r\n        </option>\r\n        <option name=\"targetType\" value=\"BACKGROUND\" />\r\n        <option name=\"worktreeMode\" value=\"WORKSPACE\" />\r\n      </template>\r\n    </option>\r\n    <option name=\"version\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\"><![CDATA[{\r\n  \"keyToString\": {\r\n    \"ModuleVcsDetector.initialDetectionPerformed\": \"true\",\r\n    \"Node.js.seedGames.js.executor\": \"Run\",\r\n    \"Node.js.server.js.executor\": \"Run\",\r\n    \"RunOnceActivity.MCP Project settings loaded\": \"true\",\r\n    \"RunOnceActivity.ShowReadmeOnStart\": \"true\",\r\n    \"RunOnceActivity.git.unshallow\": \"true\",\r\n    \"RunOnceActivity.typescript.service.memoryLimit.init\": \"true\",\r\n    \"codeWithMe.voiceChat.enabledByDefault\": \"false\",\r\n    \"copilot.chat.legacySessionMetadata.migrated\": \"true\",\r\n    \"git-widget-placeholder\": \"Issue#21-Søg-i-bibliotek-baseret-på-navn\",\r\n    \"javascript.nodejs.core.library.configured.version\": \"24.21.0\",\r\n    \"javascript.nodejs.core.library.typings.version\": \"24.19.2\",\r\n    \"javascript.preferred.runtime.type.id\": \"node\",\r\n    \"node.js.detected.package.eslint\": \"true\",\r\n    \"node.js.detected.package.jshint\": \"true\",\r\n    \"node.js.detected.package.tslint\": \"true\",\r\n    \"node.js.selected.package.eslint\": \"(autodetect)\",\r\n    \"node.js.selected.package.jshint\": \"\",\r\n    \"node.js.selected.package.tslint\": \"(autodetect)\",\r\n    \"nodejs_interpreter_path\": \"C:/Users/Matia/AppData/Roaming/JetBrains/WebStorm2026.2/node/versions/24.21.0/node\",\r\n    \"nodejs_package_manager_path\": \"npm\",\r\n    \"ts.external.directory.path\": \"C:\\\\Users\\\\Coffee\\\\AppData\\\\Local\\\\Programs\\\\WebStorm\\\\plugins\\\\javascript-plugin\\\\jsLanguageServicesImpl\\\\external\"\r\n  }\r\n}]]></component>\r\n  <component name=\"RunManager\" selected=\"Node.js.server.js\">\r\n    <configuration name=\"seedGames.js\" type=\"NodeJSConfigurationType\" temporary=\"true\" nameIsGenerated=\"true\" path-to-js-file=\"$PROJECT_DIR$/FillDatabaseWithGames/seedGames.js\" working-dir=\"$PROJECT_DIR$/FillDatabaseWithGames\">\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <configuration name=\"server.js\" type=\"NodeJSConfigurationType\" temporary=\"true\" nameIsGenerated=\"true\" path-to-js-file=\"$PROJECT_DIR$/server.js\" working-dir=\"$PROJECT_DIR$\">\r\n      <method v=\"2\" />\r\n    </configuration>\r\n    <recent_temporary>\r\n      <list>\r\n        <item itemvalue=\"Node.js.server.js\" />\r\n        <item itemvalue=\"Node.js.seedGames.js\" />\r\n      </list>\r\n    </recent_temporary>\r\n  </component>\r\n  <component name=\"SharedIndexes\">\r\n    <attachedChunks>\r\n      <set>\r\n        <option value=\"bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145\" />\r\n      </set>\r\n    </attachedChunks>\r\n  </component>\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"9a1c5227-53c3-4f15-950e-e687b63a8a66\" name=\"Changes\" comment=\"\" />\r\n      <created>1794823567332</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1794823567332</updated>\r\n      <workItem from=\"1794823568324\" duration=\"5230000\" />\r\n      <workItem from=\"1795084392323\" duration=\"217000\" />\r\n      <workItem from=\"1795426202193\" duration=\"764000\" />\r\n    </task>\r\n    <task id=\"LOCAL-00001\" summary=\"Opsat struktur\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1794903633396</created>\r\n      <option name=\"number\" value=\"00001\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00001\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1794903633396</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00002\" summary=\"Opsat struktur\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1794904221397</created>\r\n      <option name=\"number\" value=\"00002\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00002\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1794904221397</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00003\" summary=\"Opsat struktur\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1794905805807</created>\r\n      <option name=\"number\" value=\"00003\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00003\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1794905805807</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00004\" summary=\"REST-endpoints data\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795683796584</created>\r\n      <option name=\"number\" value=\"00004\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00004\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795683796584</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00005\" summary=\"Mere Readme.md changes\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795685093251</created>\r\n      <option name=\"number\" value=\"00005\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00005\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795685093251</updated>\r\n    </task>\r\n    <task id=\"LOCAL-00006\" summary=\"Mere Readme.md changes med json\">\r\n      <option name=\"closed\" value=\"true\" />\r\n      <created>1795685146003</created>\r\n      <option name=\"number\" value=\"00006\" />\r\n      <option name=\"presentableId\" value=\"LOCAL-00006\" />\r\n      <option name=\"project\" value=\"LOCAL\" />\r\n      <updated>1795685146003</updated>\r\n    </task>\r\n    <option name=\"localTasksCounter\" value=\"7\" />\r\n    <servers />\r\n  </component>\r\n  <component name=\"TypeScriptGeneratedFilesManager\">\r\n    <option name=\"version\" value=\"3\" />\r\n  </component>\r\n  <component name=\"VcsManagerConfiguration\">\r\n    <MESSAGE value=\"Opsat struktur\" />\r\n    <MESSAGE value=\"REST-endpoints data\" />\r\n    <MESSAGE value=\"Mere Readme.md changes\" />\r\n    <MESSAGE value=\"Mere Readme.md changes med json\" />\r\n    <option name=\"LAST_COMMIT_MESSAGE\" value=\"Mere Readme.md changes med json\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 01e10b0e4df3841da36113dc598f5b522ce9879b)
++++ b/.idea/workspace.xml	(date 1796029219855)
+@@ -4,13 +4,8 @@
+     <option name="autoReloadType" value="SELECTIVE" />
+   </component>
+   <component name="ChangeListManager">
+-    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
++    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Tilføjet test mappe">
+       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -43,73 +38,73 @@
+     &quot;assignee&quot;: &quot;MatiasSoe&quot;
+   }
+ }</component>
+-  <component name="GithubPullRequestsUISettings">{
+-  &quot;selectedUrlAndAccountId&quot;: {
+-    &quot;url&quot;: &quot;https://github.com/MatiasSoe/default-arse-spil-client.git&quot;,
+-    &quot;accountId&quot;: &quot;ebf74e96-64db-48f2-b386-97706ceee21b&quot;
+-  }
+-}</component>
++  <component name="GithubPullRequestsUISettings"><![CDATA[{
++  "selectedUrlAndAccountId": {
++    "url": "https://github.com/MatiasSoe/default-arse-spil-client",
++    "accountId": "ebf74e96-64db-48f2-b386-97706ceee21b"
++  }
++}]]></component>
+   <component name="McpProjectServerCommands">
+     <commands />
+     <urls />
+   </component>
+   <component name="NextEditCompletionFeaturesState">
+     <decayedCancelled>
+-      <entry key="MS100" value="1.0000000259587287" />
+-      <entry key="MS500" value="1.1452554785373745" />
+-      <entry key="S2" value="5.996620912922396" />
+-      <entry key="S5" value="16.65108221398237" />
+-      <entry key="S10" value="26.811653797516342" />
+-      <entry key="S30" value="38.605509128166375" />
+-      <entry key="S60" value="42.54848317821682" />
+-      <entry key="M2" value="45.41381457452213" />
+-      <entry key="M5" value="64.46928810812058" />
+-      <entry key="M10" value="102.36787536084964" />
+-      <entry key="M15" value="130.0348469034357" />
+-      <entry key="M30" value="185.78578784076146" />
+-      <entry key="H1" value="251.8524130512682" />
+-      <entry key="H2" value="312.5343509130979" />
+-      <entry key="H4" value="355.5907895823234" />
+-      <entry key="D1" value="400.74434585294415" />
+-      <entry key="W1" value="409.50744540067166" />
++      <entry key="MS100" value="1.0025547027521402" />
++      <entry key="MS500" value="1.4917550618407578" />
++      <entry key="S2" value="5.394653273410367" />
++      <entry key="S5" value="15.349614070797557" />
++      <entry key="S10" value="26.558524882100915" />
++      <entry key="S30" value="40.99693239934038" />
++      <entry key="S60" value="46.096736567854" />
++      <entry key="M2" value="49.635761023636924" />
++      <entry key="M5" value="69.03267799911306" />
++      <entry key="M10" value="107.02582189922671" />
++      <entry key="M15" value="134.74660066915683" />
++      <entry key="M30" value="190.58101362549962" />
++      <entry key="H1" value="256.7140979210162" />
++      <entry key="H2" value="317.44869459547925" />
++      <entry key="H4" value="360.5421081613422" />
++      <entry key="D1" value="405.735209215119" />
++      <entry key="W1" value="414.5061118021845" />
+     </decayedCancelled>
+     <decayedSelected>
+       <entry key="MS100" value="0.0" />
+       <entry key="MS500" value="0.0" />
+-      <entry key="S2" value="1.0365895106772765E-176" />
+-      <entry key="S5" value="4.03871050421239E-71" />
+-      <entry key="S10" value="6.355084975208746E-36" />
+-      <entry key="S30" value="1.852282259263505E-12" />
+-      <entry key="S60" value="1.3614377781147124E-6" />
+-      <entry key="M2" value="0.0011907880054103529" />
+-      <entry key="M5" value="0.08946554311029833" />
+-      <entry key="M10" value="0.5071063060184093" />
+-      <entry key="M15" value="0.9747622226594381" />
+-      <entry key="M30" value="2.0317537394726957" />
+-      <entry key="H1" value="3.2144723324078095" />
+-      <entry key="H2" value="4.269228068002022" />
+-      <entry key="H4" value="5.0204578223820295" />
+-      <entry key="D1" value="5.817398569058656" />
+-      <entry key="W1" value="5.973386202119436" />
++      <entry key="S2" value="3.896753830508902E-177" />
++      <entry key="S5" value="2.730745259455691E-71" />
++      <entry key="S10" value="5.225653317486431E-36" />
++      <entry key="S30" value="1.7353226867937159E-12" />
++      <entry key="S60" value="1.3177539789627845E-6" />
++      <entry key="M2" value="0.0011715281292298781" />
++      <entry key="M5" value="0.0888839017105861" />
++      <entry key="M10" value="0.5054551955939734" />
++      <entry key="M15" value="0.9726452244559151" />
++      <entry key="M30" value="2.0295462488594405" />
++      <entry key="H1" value="3.2127256035030576" />
++      <entry key="H2" value="4.268067971317249" />
++      <entry key="H4" value="5.019775660162424" />
++      <entry key="D1" value="5.817266820310117" />
++      <entry key="W1" value="5.97336687600937" />
+     </decayedSelected>
+     <decayedShown>
+-      <entry key="MS100" value="0.9395227731405896" />
+-      <entry key="MS500" value="1.130299425353636" />
+-      <entry key="S2" value="5.968527120889676" />
+-      <entry key="S5" value="16.61549576964216" />
+-      <entry key="S10" value="26.782167295763774" />
+-      <entry key="S30" value="38.59121135409168" />
+-      <entry key="S60" value="42.54059514066382" />
+-      <entry key="M2" value="45.41076320438265" />
+-      <entry key="M5" value="64.55482959810664" />
+-      <entry key="M10" value="102.86757542513843" />
+-      <entry key="M15" value="131.00015353845177" />
+-      <entry key="M30" value="187.80734703534102" />
+-      <entry key="H1" value="255.05889871141235" />
+-      <entry key="H2" value="316.79844288275973" />
+-      <entry key="H4" value="360.6083073163095" />
+-      <entry key="D1" value="406.5611927184559" />
+-      <entry key="W1" value="415.4807511223395" />
++      <entry key="MS100" value="0.9550380811837619" />
++      <entry key="MS500" value="1.4706614611284903" />
++      <entry key="S2" value="5.356816875511472" />
++      <entry key="S5" value="15.30837429049711" />
++      <entry key="S10" value="26.52423037515357" />
++      <entry key="S30" value="40.979813647114625" />
++      <entry key="S60" value="46.087189462404275" />
++      <entry key="M2" value="49.631790079056586" />
++      <entry key="M5" value="69.11727266972866" />
++      <entry key="M10" value="107.52369909997296" />
++      <entry key="M15" value="135.70968014702612" />
++      <entry key="M30" value="192.6003110001971" />
++      <entry key="H1" value="259.91880847480553" />
++      <entry key="H2" value="321.71161150178204" />
++      <entry key="H4" value="365.5589359505214" />
++      <entry key="D1" value="411.5519229805708" />
++      <entry key="W1" value="420.4793980031701" />
+     </decayedShown>
+   </component>
+   <component name="ProjectColorInfo">{
+@@ -150,7 +145,7 @@
+     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+     "codeWithMe.voiceChat.enabledByDefault": "false",
+     "copilot.chat.legacySessionMetadata.migrated": "true",
+-    "git-widget-placeholder": "Issue#21-Søg-i-bibliotek-baseret-på-navn",
++    "git-widget-placeholder": "master",
+     "javascript.nodejs.core.library.configured.version": "24.21.0",
+     "javascript.nodejs.core.library.typings.version": "24.19.2",
+     "javascript.preferred.runtime.type.id": "node",
+@@ -182,7 +177,7 @@
+   <component name="SharedIndexes">
+     <attachedChunks>
+       <set>
+-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145" />
++        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.202" />
+       </set>
+     </attachedChunks>
+   </component>
+@@ -196,6 +191,7 @@
+       <workItem from="1794823568324" duration="5230000" />
+       <workItem from="1795084392323" duration="217000" />
+       <workItem from="1795426202193" duration="764000" />
++      <workItem from="1796028146421" duration="1070000" />
+     </task>
+     <task id="LOCAL-00001" summary="Opsat struktur">
+       <option name="closed" value="true" />
+@@ -245,7 +241,15 @@
+       <option name="project" value="LOCAL" />
+       <updated>1795685146003</updated>
+     </task>
+-    <option name="localTasksCounter" value="7" />
++    <task id="LOCAL-00007" summary="Tilføjet test mappe">
++      <option name="closed" value="true" />
++      <created>1796028902022</created>
++      <option name="number" value="00007" />
++      <option name="presentableId" value="LOCAL-00007" />
++      <option name="project" value="LOCAL" />
++      <updated>1796028902022</updated>
++    </task>
++    <option name="localTasksCounter" value="8" />
+     <servers />
+   </component>
+   <component name="TypeScriptGeneratedFilesManager">
+@@ -256,6 +260,7 @@
+     <MESSAGE value="REST-endpoints data" />
+     <MESSAGE value="Mere Readme.md changes" />
+     <MESSAGE value="Mere Readme.md changes med json" />
+-    <option name="LAST_COMMIT_MESSAGE" value="Mere Readme.md changes med json" />
++    <MESSAGE value="Tilføjet test mappe" />
++    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet test mappe" />
+   </component>
+ </project>
+\ No newline at end of file
