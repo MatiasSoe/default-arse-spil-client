@@ -6,7 +6,7 @@ const findAll = async () => {
 };
 
 const findById = async (id) => {
-    return await Game.findOne ({ id: Number(id) });
+    return await Game.findById(id);
 };
 
 const findByGenre = async (genre) => {
@@ -18,7 +18,6 @@ module.exports = {
     findById,
     findByGenre
 }
-
 
 
 

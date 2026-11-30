@@ -3,8 +3,7 @@ const userGameRepository = require('../Repositories/userGameRepository');
 const AppError = require('../utils/AppError');
 
 const toOwnedGame = (userGame) => ({
-    id: userGame.game_id._id,
-    gameId: userGame.game_id.id,
+    id: userGame.game_id._id.toString(),
     title: userGame.game_id.title,
     thumbnail: userGame.game_id.thumbnail,
     genre: userGame.game_id.genre,

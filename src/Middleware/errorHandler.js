@@ -14,7 +14,10 @@ function errorHandler(err, _req, res, _next){
     // Handle specific Mongoose errors
     // Duplicate key error (e.g., unique constraint violation)
     if (err.code === 11000) {
-        return res.status(409).json({ error: 'Email er allerede i brug' });
+        const message = err.keyPattern && err.keyPattern.email
+            ? 'Email er allerede i brug'
+            : 'Data findes allerede';
+        return res.status(409).json({ error: message });
     }
     if (err.name === 'ValidationError' || err.name === 'CastError') {
         return res.status(400).json({error: 'Ugyldige data'});
@@ -26,3 +29,4 @@ function errorHandler(err, _req, res, _next){
     res.status(500).json({error: 'Intern serverfejl'});
 }
 module.exports = errorHandler
+
