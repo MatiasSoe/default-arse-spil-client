@@ -519,6 +519,10 @@ a {
     margin-top: 4px;
 }
 
+.free-price {
+    color: var(--accent-green);
+}
+
 /* ===== SPIL INFO SIDE ===== */
 .back-link {
     display: inline-block;

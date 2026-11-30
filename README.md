@@ -55,7 +55,6 @@ project-root/
 | GET | `/api/profile/me/games?search=...` | Ugyldig query-parameter | 400 bad request |
 
 
-
 **OBS:** `PUT` er her bevidst brugt til som admin i postman kan tildele data til specifikke bruger. `PATCH` er her brugt til brugeren selv, når logget ind, kan opdater.
 
 ### Eksempel i Postman
@@ -109,7 +108,7 @@ flowchart TB
     subgraph Routing["API Routes"]
         R_Acc["/api/account<br/>POST /register, /login, /logout<br/>GET /me"]
         R_Prof["/api/profile<br/>GET /me, PATCH /me<br/>GET /me/games, GET /:id"]
-        R_Game["/api/games<br/>GET /, /store, /:id"]
+        R_Game["/api/games<br/>GET /, /store, /store/:id, /:id"]
         R_User["/api/users<br/>GET /, /:id<br/>PUT /:id, DELETE /:id"]
     end
 

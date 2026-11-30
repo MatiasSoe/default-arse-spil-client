@@ -25,7 +25,13 @@ const loadStoreGames = async () => {
           </div>
           <div class="game-info">
             <div class="game-title">${game.title}</div>
-            <div class="store-price">${game.price || 150} credits</div>
+            <div class="store-price${game.price === 0 ? ' free-price' : ''}">${
+                game.price === 0
+                    ? 'Gratis'
+                    : game.price == null
+                        ? 'Pris mangler'
+                        : `${game.price} credits`
+            }</div>
           </div>
         </article>
       `).join('');
