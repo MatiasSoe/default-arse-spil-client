@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAMP - Min Profil</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/profile.js" defer></script>
+    <script src="/logout.js" defer></script>
+</head>
+<body>
+
+<header class="top-header">
+    <a href="/static" class="logo">
+        <span class="logo-circles"></span>
+        <span class="logo-text">DAMP</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/static" class="nav-link">Bibliotek</a>
+        <a href="/store/" class="nav-link">Store</a>
+        <a href="/profile/" class="nav-link active">Profil</a>
+        <button class="btn btn-secondary" id="logout-button">Log ud</button>
+    </nav>
+</header>
+
+<main class="main-container">
+    <section class="store-banner">
+        <h1>MIN PROFIL</h1>
+    </section>
+
+    <div class="profile-layout">
+        <!-- Venstre kolonne: Profilbillede (Avatar) -->
+        <section class="profile-card profile-avatar-card">
+            <div class="profile-avatar-wrapper">
+                <img
+                    id="avatar-preview"
+                    class="profile-avatar-image hidden"
+                    src=""
+                    alt="Profilbillede"
+                >
+                <div id="avatar-fallback" class="profile-avatar-fallback" aria-hidden="true">?</div>
+            </div>
+
+            <h2 id="profile-display-name" class="profile-display-name">Indlæser...</h2>
+            <p id="profile-display-email" class="profile-display-email"></p>
+
+            <form id="avatar-form" class="avatar-form">
+                <input
+                    type="file"
+                    id="avatar-input"
+                    name="avatar"
+                    accept="image/jpeg,image/png,image/webp"
+                    class="visually-hidden"
+                >
+                <label for="avatar-input" class="btn btn-secondary file-upload-label">
+                    Vælg nyt billede
+                </label>
+                <p id="avatar-file-name" class="form-hint">JPEG, PNG eller WebP (maks. 2 MB)</p>
+
+                <button type="submit" id="avatar-submit-btn" class="btn btn-primary" disabled>
+                    Upload profilbillede
+                </button>
+                <p id="avatar-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Højre kolonne: Konto- og profiloplysninger -->
+        <section class="profile-card profile-details-card">
+            <h2 class="profile-section-title">Rediger profiloplysninger</h2>
+
+            <form id="profile-form" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Brugernavn</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        minlength="3"
+                        maxlength="30"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="description">Beskrivelse</label>
+                        <span id="description-count" class="form-hint">0 / 500</span>
+                    </div>
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Fortæl lidt om dig selv..."
+                    ></textarea>
+                </div>
+
+                <hr class="profile-divider">
+
+                <div class="password-section-header">
+                    <h3>Skift adgangskode</h3>
+                    <p class="form-hint">Lad felterne stå tomme, hvis du ikke vil ændre din adgangskode.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Ny adgangskode</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength="3"
+                        maxlength="30"
+                        autocomplete="new-password"
+                        placeholder="Ny adgangskode"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password-repeat">Gentag ny adgangskode</label>
+                    <input
+                        type="password"
+                        id="password-repeat"
+                        name="passwordRepeat"
+                        minlength="3"
+                        maxlength="30"
+                        autocomplete="new-password"
+                        placeholder="Gentag ny adgangskode"
+                    >
+                </div>
+
+                <p id="profile-status" class="status-message" role="status" aria-live="polite"></p>
+
+                <div class="profile-actions">
+                    <button type="submit" id="profile-submit-btn" class="btn btn-primary">
+                        Gem ændringer
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+</body>
+</html>

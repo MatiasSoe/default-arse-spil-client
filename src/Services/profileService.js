@@ -1,6 +1,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const userRepository = require("../Repositories/userRepository");
+const passwordHasher = require("../utils/passwordHasher");
 const AppError = require("../utils/AppError");
 const { AVATAR_UPLOAD_DIR } = require("../Middleware/uploadAvatar");
 
@@ -43,7 +44,19 @@ exports.UpdateUser = async (description, userId) => {
 };
 
 exports.UpdateProfile = async (profileData, userId) => {
-    const updatedUser = await userRepository.updateUser(profileData, userId);
+    const dataToUpdate = { ...profileData };
+
+    if (typeof dataToUpdate.email === 'string') {
+        dataToUpdate.email = dataToUpdate.email.trim().toLowerCase();
+    }
+
+    if (typeof dataToUpdate.password === 'string' && dataToUpdate.password.length > 0) {
+        dataToUpdate.password = await passwordHasher.hashPassword(dataToUpdate.password);
+    } else {
+        delete dataToUpdate.password;
+    }
+
+    const updatedUser = await userRepository.updateUser(dataToUpdate, userId);
     if (!updatedUser) {
         throw new AppError('Profilen blev ikke opdateret', 400);
     }
