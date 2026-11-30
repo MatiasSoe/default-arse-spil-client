@@ -5,11 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Mere Readme.md changes med json">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Middelware/errorHandler.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Middelware/errorHandler.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Repositories/userRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userRepository.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Services/profileService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/profileService.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Validators/profileValidator.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Validators/profileValidator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/app.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +34,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -49,61 +59,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000243753808" />
-      <entry key="MS500" value="1.0300214685001035" />
-      <entry key="S2" value="1.4574353733982819" />
-      <entry key="S5" value="1.9834753813112251" />
-      <entry key="S10" value="2.3676168850057735" />
-      <entry key="S30" value="2.7732023781678325" />
-      <entry key="S60" value="3.019401181672093" />
-      <entry key="M2" value="3.4458414999232496" />
-      <entry key="M5" value="5.408225807497409" />
-      <entry key="M10" value="10.132485337450053" />
-      <entry key="M15" value="17.275689549819788" />
-      <entry key="M30" value="46.18251847966867" />
-      <entry key="H1" value="92.40391318191934" />
-      <entry key="H2" value="136.59984660093917" />
-      <entry key="H4" value="167.67257871731516" />
-      <entry key="D1" value="199.78072703182573" />
-      <entry key="W1" value="205.95104677415446" />
+      <entry key="MS100" value="1.5148732156853022" />
+      <entry key="MS500" value="5.090713805358639" />
+      <entry key="S2" value="13.942515918352253" />
+      <entry key="S5" value="21.168309191126568" />
+      <entry key="S10" value="27.223332050906897" />
+      <entry key="S30" value="41.27783889095894" />
+      <entry key="S60" value="54.21047929279153" />
+      <entry key="M2" value="68.40031712341134" />
+      <entry key="M5" value="113.2745881182087" />
+      <entry key="M10" value="204.34716509998447" />
+      <entry key="M15" value="282.787862534905" />
+      <entry key="M30" value="444.8127971612505" />
+      <entry key="H1" value="614.8517510879389" />
+      <entry key="H2" value="760.4233300157541" />
+      <entry key="H4" value="862.507224858245" />
+      <entry key="D1" value="970.3107165923109" />
+      <entry key="W1" value="991.4012744746651" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="8.698999721329808E-16" />
-      <entry key="MS500" value="9.72509524506307E-4" />
-      <entry key="S2" value="0.17659299241113827" />
-      <entry key="S5" value="0.49979209908060945" />
-      <entry key="S10" value="0.706959757751889" />
-      <entry key="S30" value="0.8908370633004842" />
-      <entry key="S60" value="0.9441551203260904" />
-      <entry key="M2" value="0.9916472892252896" />
-      <entry key="M5" value="1.317846761738865" />
-      <entry key="M10" value="1.946272143232905" />
-      <entry key="M15" value="2.3894707938825563" />
-      <entry key="M30" value="3.181065314544433" />
-      <entry key="H1" value="4.022170267488652" />
-      <entry key="H2" value="4.775564725664622" />
-      <entry key="H4" value="5.309834838900966" />
-      <entry key="D1" value="5.871987215911516" />
-      <entry key="W1" value="5.981361668910707" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="6.738177758024116E-237" />
+      <entry key="S10" value="8.208640422155196E-119" />
+      <entry key="S30" value="4.346007356819462E-40" />
+      <entry key="S60" value="2.0854003520760257E-20" />
+      <entry key="M2" value="1.4737719075621643E-10" />
+      <entry key="M5" value="1.5441665188767735E-4" />
+      <entry key="M10" value="0.02106775094555838" />
+      <entry key="M15" value="0.11692610043237264" />
+      <entry key="M30" value="0.7036836427890862" />
+      <entry key="H1" value="1.8917462691602587" />
+      <entry key="H2" value="3.2751104675355784" />
+      <entry key="H4" value="4.397254695997999" />
+      <entry key="D1" value="5.6903005146199686" />
+      <entry key="W1" value="5.954565512289754" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="7.590490289673677E-8" />
-      <entry key="MS500" value="0.06302674547642652" />
-      <entry key="S2" value="0.9684829096134822" />
-      <entry key="S5" value="2.013865083792593" />
-      <entry key="S10" value="2.7539844808000034" />
-      <entry key="S30" value="3.52560464247238" />
-      <entry key="S60" value="3.88804146048629" />
-      <entry key="M2" value="4.395758140168145" />
-      <entry key="M5" value="6.700305485972543" />
-      <entry key="M10" value="12.05627974415192" />
-      <entry key="M15" value="19.645005704576448" />
-      <entry key="M30" value="49.348812891186334" />
-      <entry key="H1" value="96.41662417500719" />
-      <entry key="H2" value="141.3699198086113" />
-      <entry key="H4" value="172.97942773164942" />
-      <entry key="D1" value="205.6521775697546" />
-      <entry key="W1" value="211.93233073118833" />
+      <entry key="MS100" value="1.4459004026133777" />
+      <entry key="MS500" value="5.043932116034764" />
+      <entry key="S2" value="13.90753597744371" />
+      <entry key="S5" value="21.14726416746115" />
+      <entry key="S10" value="27.209916184809803" />
+      <entry key="S30" value="41.2711421766043" />
+      <entry key="S60" value="54.2061378046527" />
+      <entry key="M2" value="68.39761306746173" />
+      <entry key="M5" value="113.27296809241153" />
+      <entry key="M10" value="204.36621120634402" />
+      <entry key="M15" value="282.9019944025894" />
+      <entry key="M30" value="445.5116168579232" />
+      <entry key="H1" value="616.7379183174442" />
+      <entry key="H2" value="763.6939908574664" />
+      <entry key="H4" value="866.9016294477875" />
+      <entry key="D1" value="976.0004285549506" />
+      <entry key="W1" value="997.3557526951695" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -144,7 +154,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "Issue-#10-Profil---Opret-profil-ændrings-side",
+    "git-widget-placeholder": "Issue-#11-Profil---Indsæt-af-profil-billede",
     "javascript.nodejs.core.library.configured.version": "24.21.0",
     "javascript.nodejs.core.library.typings.version": "24.19.2",
     "javascript.preferred.runtime.type.id": "node",
@@ -244,6 +254,9 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="com.intellij.fileTypeFactory" implementationName=".env" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Opsat struktur" />
