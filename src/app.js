@@ -8,6 +8,7 @@ const accountRoutes = require("./Routes/accountRoutes");
 const profileRoutes = require("./Routes/profileRoutes");
 const storeRoutes = require("./Routes/html/storeRoutes");
 const profilePageRoutes = require("./Routes/html/profilePageRoutes");
+const libraryRoutes = require("./Routes/html/libraryRoutes");
 
 const notFoundHandler = require("./Middleware/notFoundHandler")
 const errorHandler = require("./Middleware/errorHandler")
@@ -21,6 +22,7 @@ app.use('/api/users', userRouter);
 app.use('/api/games', gameRouter);
 app.use('/api/account', accountRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/library', libraryRoutes);
 app.use('/store', storeRoutes);
 app.use('/profile', profilePageRoutes);
 
