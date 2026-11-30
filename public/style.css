@@ -330,17 +330,6 @@ a {
     border-color: var(--text-secondary);
 }
 
-.btn-credits {
-    background-color: var(--accent-green);
-    color: #ffffff;
-    padding: 8px 14px;
-    font-size: 0.85rem;
-}
-
-.btn-credits:hover {
-    background-color: var(--accent-green-hover);
-}
-
 /* ===== HEADER NAVIGATION ===== */
 .top-header {
     display: flex;
