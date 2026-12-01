@@ -16,6 +16,7 @@ router.get('/me/games', authenticate, validateLibraryQuery, profileController.ha
 router.patch('/me/games/:gameId', authenticate, validateGameTitleUpdate, libraryController.handleUpdateGameTitle);
 router.post('/me/games', authenticate, validateBuyGame, profileController.handleBuyGame);
 router.get('/me/overview', authenticate, profileController.handleGetProfileOverview);
+router.post('/me/addCredits', authenticate, profileController.handleAddCredits)
 router.get('/:id', validateId, profileController.handleGetProfileById);
 
 module.exports = router;
