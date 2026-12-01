@@ -11,11 +11,12 @@ import UserGame from "../src/Models/userGameModel";
 
 let database;
 
-const createTestUser = async (credits = 0) => {
+const createTestUser = async (credits = 0, overrides = {}) => {
     const account = await register({
         username: "testuser",
         email: "test@test.com",
-        password: "12345678"
+        password: "12345678",
+        ...overrides
     });
 
     if (credits > 0) {
@@ -81,12 +82,14 @@ test("buying a game with exact credits leaves 0 credits", async () => {
     expect(ownedGames).toHaveLength(1);
 });
 
-test("rejects buying a game when user does not have enough credits", async () => {
+test("rejects buying a game when user does not have enough credits with status 400", async () => {
     const account = await createTestUser(100);
     const game = await createTestGame({ price: 150 });
 
-    await expect(buyGame(account.id, game._id))
-        .rejects.toThrow("Insufficient credits to spend");
+    await expect(buyGame(account.id, game._id)).rejects.toMatchObject({
+        message: "Insufficient credits to spend",
+        status: 400
+    });
 
     const unchangedUser = await getAuthenticatedUser(account.id);
     const ownedGames = await getOwnedGames(account.id);
@@ -152,4 +155,34 @@ test("user can buy multiple different games", async () => {
 
     expect(userAfter.credits).toBe(150);
     expect(ownedGames).toHaveLength(2);
+});
+
+test("two different users can buy the same game independently", async () => {
+    const userA = await createTestUser(300, { username: "alice", email: "alice@test.com" });
+    const userB = await createTestUser(200, { username: "bob", email: "bob@test.com" });
+    const game = await createTestGame({ title: "Shared Hit", price: 150 });
+
+    await buyGame(userA.id, game._id);
+    await buyGame(userB.id, game._id);
+
+    const updatedA = await getAuthenticatedUser(userA.id);
+    const updatedB = await getAuthenticatedUser(userB.id);
+    const gamesA = await getOwnedGames(userA.id);
+    const gamesB = await getOwnedGames(userB.id);
+
+    expect(updatedA.credits).toBe(150);
+    expect(updatedB.credits).toBe(50);
+    expect(gamesA).toHaveLength(1);
+    expect(gamesB).toHaveLength(1);
+});
+
+test("rejects buying a game when user does not exist without creating ownership", async () => {
+    const fakeUserId = new mongoose.Types.ObjectId();
+    const game = await createTestGame({ price: 150 });
+
+    await expect(buyGame(fakeUserId, game._id))
+        .rejects.toThrow("Brugeren findes ikke længere");
+
+    const ownershipRecords = await UserGame.find({ game_id: game._id });
+    expect(ownershipRecords).toHaveLength(0);
 });

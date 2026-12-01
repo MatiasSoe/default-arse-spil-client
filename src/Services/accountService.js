@@ -71,7 +71,7 @@ exports.addCredits = async (userId, amount) => {
     await exports.getAuthenticatedUser(userId); // Tjek, at brugeren findes
 
     if (amount < 0) {
-        throw new AppError("Credits must be a positive whole number", 401);
+        throw new AppError("Credits must be a positive whole number", 400);
     }
 
     const updatedUser = await userRepository.addCredits(userId, amount);
@@ -85,11 +85,11 @@ exports.spendCredits = async (userId, amount) => {
     const user = await exports.getAuthenticatedUser(userId); // Tjek, at brugeren findes
 
     if (amount < 0) {
-        throw new AppError("Cannot spend negative credits", 401);
+        throw new AppError("Cannot spend negative credits", 400);
     }
 
     if (user.credits < amount) {
-        throw new AppError("Insufficient credits to spend", 401);
+        throw new AppError("Insufficient credits to spend", 400);
     }
 
     const updatedUser = await userRepository.spendCredits(userId, amount);

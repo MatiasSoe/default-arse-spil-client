@@ -4,12 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Rettet redirect">
+    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="TDD af køb spil">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Models/gameModel.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Models/gameModel.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Models/userGameModel.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Models/userGameModel.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Services/accountService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/accountService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Validators/libraryValidator.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Validators/libraryValidator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,23 +55,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.3594111870941803" />
-      <entry key="MS500" value="3.1158430159438515" />
-      <entry key="S2" value="9.569275463287267" />
-      <entry key="S5" value="18.65465254915098" />
-      <entry key="S10" value="29.472405326866422" />
-      <entry key="S30" value="47.70797676998873" />
-      <entry key="S60" value="55.36674605327261" />
-      <entry key="M2" value="60.605376564238554" />
-      <entry key="M5" value="88.37550682397801" />
-      <entry key="M10" value="185.6555851589033" />
-      <entry key="M15" value="282.3292685426131" />
-      <entry key="M30" value="468.4519631312281" />
-      <entry key="H1" value="621.2512470570659" />
-      <entry key="H2" value="720.3407629950377" />
-      <entry key="H4" value="788.7727232544084" />
-      <entry key="D1" value="1145.8335577385612" />
-      <entry key="W1" value="1393.14913601025" />
+      <entry key="MS100" value="1.2698070591261075" />
+      <entry key="MS500" value="1.774468714837004" />
+      <entry key="S2" value="4.916940701630932" />
+      <entry key="S5" value="17.30956523012992" />
+      <entry key="S10" value="30.781470069327735" />
+      <entry key="S30" value="52.7533682183558" />
+      <entry key="S60" value="80.60909452156703" />
+      <entry key="M2" value="130.77018662478042" />
+      <entry key="M5" value="232.60218847781712" />
+      <entry key="M10" value="354.04396034947916" />
+      <entry key="M15" value="460.4080486011935" />
+      <entry key="M30" value="700.0892033950331" />
+      <entry key="H1" value="940.6308157335451" />
+      <entry key="H2" value="1118.0115875976148" />
+      <entry key="H4" value="1237.8170536273542" />
+      <entry key="D1" value="1643.8671050457313" />
+      <entry key="W1" value="1903.6008334559474" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -80,35 +81,35 @@
       <entry key="S10" value="0.0" />
       <entry key="S30" value="0.0" />
       <entry key="S60" value="0.0" />
-      <entry key="M2" value="2.0837744742865653E-202" />
-      <entry key="M5" value="2.8110094630440582E-81" />
-      <entry key="M10" value="8.988811302935799E-41" />
-      <entry key="M15" value="3.075866800464485E-27" />
-      <entry key="M30" value="1.1413148951887246E-13" />
-      <entry key="H1" value="7.618630320960276E-7" />
-      <entry key="H2" value="0.0020784183133554807" />
-      <entry key="H4" value="0.1107733079722924" />
-      <entry key="D1" value="3.080898944835905" />
-      <entry key="W1" value="5.454873516803577" />
+      <entry key="M2" value="5.914965922529943E-206" />
+      <entry key="M5" value="1.0717732683931978E-82" />
+      <entry key="M10" value="1.755183672536345E-41" />
+      <entry key="M15" value="1.0352559350483539E-27" />
+      <entry key="M30" value="6.621335401057494E-14" />
+      <entry key="H1" value="5.802924924513654E-7" />
+      <entry key="H2" value="0.0018139194013145157" />
+      <entry key="H4" value="0.1034850557143501" />
+      <entry key="D1" value="3.046149441106218" />
+      <entry key="W1" value="5.4460413600879365" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.3129401196806538" />
-      <entry key="MS500" value="3.0918139333421206" />
-      <entry key="S2" value="9.545526657778566" />
-      <entry key="S5" value="18.634065758344747" />
-      <entry key="S10" value="29.455843740447655" />
-      <entry key="S30" value="47.69902707049596" />
-      <entry key="S60" value="55.36155626033549" />
-      <entry key="M2" value="60.60254695298086" />
-      <entry key="M5" value="88.37397862560233" />
-      <entry key="M10" value="185.65414545803387" />
-      <entry key="M15" value="282.3278615821626" />
-      <entry key="M30" value="468.4508288311235" />
-      <entry key="H1" value="621.2505036185071" />
-      <entry key="H2" value="720.342409269442" />
-      <entry key="H4" value="788.8831954376619" />
-      <entry key="D1" value="1148.9141032853515" />
-      <entry key="W1" value="1398.6039251540349" />
+      <entry key="MS100" value="1.180804090835156" />
+      <entry key="MS500" value="1.7525780683962067" />
+      <entry key="S2" value="4.897364144750147" />
+      <entry key="S5" value="17.27799740454729" />
+      <entry key="S10" value="30.752649302384484" />
+      <entry key="S30" value="52.73719141625227" />
+      <entry key="S60" value="80.59743391151879" />
+      <entry key="M2" value="130.76112966441175" />
+      <entry key="M5" value="232.59598195742115" />
+      <entry key="M10" value="354.03950792355107" />
+      <entry key="M15" value="460.40440866902014" />
+      <entry key="M30" value="700.086709985363" />
+      <entry key="H1" value="940.629254033393" />
+      <entry key="H2" value="1118.0125049609612" />
+      <entry key="H4" value="1237.9199919354649" />
+      <entry key="D1" value="1646.9128600116312" />
+      <entry key="W1" value="1909.0467841214843" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -149,6 +150,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "Vitest.account-routes.test.js.executor": "Run",
     "Vitest.creditTest.test.mjs.executor": "Run",
+    "Vitest.profile-buy-game-routes.test.js.executor": "Run",
     "Vitest.profileBuyGameTest.test.mjs.executor": "Run",
     "Vitest.user can buy a game when they have enough credits.executor": "Run",
     "Vitest.user-routes.test.mjs.executor": "Run",
@@ -169,15 +171,15 @@
     "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.2.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
 }]]></component>
-  <component name="RunManager" selected="Vitest.profileBuyGameTest.test.mjs">
-    <configuration name="creditTest.test.mjs" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Node.js.server.js">
+    <configuration name="profile-buy-game-routes.test.js" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
       <working-dir value="$PROJECT_DIR$" />
       <vitest-options value="--run" />
       <envs />
       <scope-kind value="TEST_FILE" />
-      <test-file value="$PROJECT_DIR$/test/creditTest.test.mjs" />
+      <test-file value="$PROJECT_DIR$/test/profile-buy-game-routes.test.js" />
       <method v="2" />
     </configuration>
     <configuration name="profileBuyGameTest.test.mjs" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
@@ -211,11 +213,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Node.js.server.js" />
+        <item itemvalue="Vitest.profile-buy-game-routes.test.js" />
         <item itemvalue="Vitest.profileBuyGameTest.test.mjs" />
         <item itemvalue="Vitest.user can buy a game when they have enough credits" />
-        <item itemvalue="Node.js.server.js" />
         <item itemvalue="Node.js.seedGames.js" />
-        <item itemvalue="Vitest.creditTest.test.mjs" />
       </list>
     </recent_temporary>
   </component>
@@ -301,7 +303,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796039095039</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="TDD af køb spil">
+      <option name="closed" value="true" />
+      <created>1796117115820</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796117115820</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -314,6 +324,7 @@
     <MESSAGE value="Mere Readme.md changes med json" />
     <MESSAGE value="Tilføjet frontend til vising af brugersn bibliotek" />
     <MESSAGE value="Rettet redirect" />
-    <option name="LAST_COMMIT_MESSAGE" value="Rettet redirect" />
+    <MESSAGE value="TDD af køb spil" />
+    <option name="LAST_COMMIT_MESSAGE" value="TDD af køb spil" />
   </component>
 </project>
