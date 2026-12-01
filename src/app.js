@@ -9,6 +9,7 @@ const profileRoutes = require("./Routes/profileRoutes");
 const storeRoutes = require("./Routes/html/storeRoutes");
 const profilePageRoutes = require("./Routes/html/profilePageRoutes");
 const libraryRoutes = require("./Routes/html/libraryRoutes");
+const generalRoutes = require("./Routes/html/generalRoutes");
 
 const notFoundHandler = require("./Middleware/notFoundHandler")
 const errorHandler = require("./Middleware/errorHandler")
@@ -25,6 +26,7 @@ app.use('/api/profile', profileRoutes);
 app.use('/library', libraryRoutes);
 app.use('/store', storeRoutes);
 app.use('/profile', profilePageRoutes);
+app.use('/general/navigation', generalRoutes);
 
 
 app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
