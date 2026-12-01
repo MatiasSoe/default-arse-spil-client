@@ -29,3 +29,13 @@ exports.findOwnedGamesByUserId = async (userId, search) => {
         .populate(populateOptions)
         .sort({ purchasedAt: -1 }); //-1 sortere dem i faldende (desc)
 };
+
+exports.updateCustomTitle = async (userId, gameId, customTitle) => {
+    return await UserGame.findOneAndUpdate(
+        { user_id: userId, game_id: gameId },
+        { customTitle },
+        { returnDocument: 'after' }
+    ).populate('game_id');
+};
+
+

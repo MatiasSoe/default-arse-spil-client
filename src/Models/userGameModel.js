@@ -15,6 +15,11 @@ const userGameSchema = new mongoose.Schema(
         purchasedAt: {
             type: Date,
             default: Date.now
+        },
+        customTitle: {
+            type: String,
+            trim: true,
+            default: null
         }
     },
     {
