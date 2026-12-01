@@ -1,5 +1,6 @@
 const profileService = require('../Services/profileService');
 const libraryService = require('../Services/libraryService');
+const purchaseService = require('../Services/purchaseService');
 // min profil
 exports.handleGetMyProfile = async (req, res, next) => {
     try {
@@ -54,6 +55,15 @@ exports.handleGetMyGames = async (req, res, next) => {
         const search = req.validatedQuery ? req.validatedQuery.search : req.query.search;
         const games = await libraryService.getOwnedGames(req.auth.userId, search);
         res.status(200).json({ games });
+    } catch (error) {
+        next(error);
+    }
+};
+
+exports.handleBuyGame = async (req, res, next) => {
+    try {
+        const purchase = await purchaseService.buyGame(req.auth.userId, req.body.gameId);
+        res.status(201).json({ purchase });
     } catch (error) {
         next(error);
     }

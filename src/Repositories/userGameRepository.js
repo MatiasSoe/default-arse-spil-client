@@ -2,6 +2,20 @@ const UserGame = require('../Models/userGameModel');
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+exports.createUserGame = async (userId, gameId) => {
+    return await UserGame.create({
+        user_id: userId,
+        game_id: gameId
+    });
+};
+
+exports.findByUserAndGame = async (userId, gameId) => {
+    return await UserGame.findOne({
+        user_id: userId,
+        game_id: gameId
+    });
+};
+
 exports.findOwnedGamesByUserId = async (userId, search) => {
     const populateOptions = { path: 'game_id' };
 

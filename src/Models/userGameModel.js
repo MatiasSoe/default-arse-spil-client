@@ -30,4 +30,4 @@ const userGameSchema = new mongoose.Schema(
 // Sikrer at den samme bruger ikke kan eje det samme spil to gange
 userGameSchema.index({ user_id: 1, game_id: 1 }, { unique: true });
 
-module.exports = mongoose.model('UserGame', userGameSchema);
+module.exports = mongoose.models.UserGame || mongoose.model('UserGame', userGameSchema);
