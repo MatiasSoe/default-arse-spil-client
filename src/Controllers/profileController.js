@@ -1,6 +1,8 @@
 const profileService = require('../Services/profileService');
 const libraryService = require('../Services/libraryService');
 const purchaseService = require('../Services/purchaseService');
+const creditService = require('../Services/creditService');
+
 // min profil
 exports.handleGetMyProfile = async (req, res, next) => {
     try {
@@ -77,3 +79,13 @@ exports.handleGetProfileOverview = async (req, res, next) => {
         next(error);
     }
 };
+
+exports.handleAddCredits = async (req, res, next) => {
+    const creditsToAdd = 100;
+    try {
+        const updatedUser = await creditService.addCredits(req.auth.userId, creditsToAdd);
+        res.status(200).json({ credits: updatedUser.credits });
+    } catch (error) {
+        next(error);
+    }
+}
