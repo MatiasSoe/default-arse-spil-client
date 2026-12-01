@@ -84,3 +84,17 @@ exports.updateAvatar = async (userId, file) => {
     await deleteOldAvatarIfLocal(existingUser.imageUrl);
     return toProfile(updatedUser);
 };
+
+
+exports.getProfileOverview = async (userId) => {
+    const user = await userRepository.getUserById(userId);
+    if (!user) {
+        throw new AppError('Profilen blev ikke fundet', 404);
+    }
+
+    return {
+        username: user.username,
+        imageUrl: user.imageUrl,
+        credits: user.credits ?? 0
+    };
+}

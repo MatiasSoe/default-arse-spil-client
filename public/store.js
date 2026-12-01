@@ -29,6 +29,11 @@ const buyGame = async (gameId, button) => {
 
         button.textContent = 'Ejet';
         alert(`Spil købt! Du har nu ${data.purchase.credits} credits tilbage.`);
+
+        // Update the credits display in the UI
+        document.dispatchEvent(new CustomEvent('credits-updated', {
+            detail: { credits: data.purchase.credits }
+        }));
     } catch (error) {
         console.error('Fejl ved køb af spil:', error);
         alert(error.message || 'Kunne ikke købe spillet');

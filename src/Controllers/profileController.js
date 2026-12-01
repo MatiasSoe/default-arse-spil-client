@@ -69,4 +69,11 @@ exports.handleBuyGame = async (req, res, next) => {
     }
 };
 
-//ikke nogen generel update metode endnu
+exports.handleGetProfileOverview = async (req, res, next) => {
+    try {
+        const overview = await profileService.getProfileOverview(req.auth.userId);
+        res.status(200).json({ overview });
+    } catch (error) {
+        next(error);
+    }
+};
