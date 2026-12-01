@@ -4,7 +4,7 @@ const AppError = require('../utils/AppError');
 
 const toOwnedGame = (userGame) => ({
     id: userGame.game_id._id.toString(),
-    title: userGame.game_id.title,
+    title: userGame.customTitle || userGame.game_id.title,
     thumbnail: userGame.game_id.thumbnail,
     genre: userGame.game_id.genre,
     platform: userGame.game_id.platform,
@@ -24,4 +24,18 @@ exports.getOwnedGames = async (userId, search) => {
     return userGames
         .filter((entry) => entry.game_id)
         .map(toOwnedGame);
+};
+
+exports.updateOwnedGameTitle = async (userId, gameId, newTitle) => {
+    const trimmedTitle = typeof newTitle === 'string' ? newTitle.trim() : '';
+    if (!trimmedTitle) {
+        throw new AppError('Den nye titel må ikke være tom', 400);
+    }
+
+    const updatedUserGame = await userGameRepository.updateCustomTitle(userId, gameId, trimmedTitle);
+    if (!updatedUserGame || !updatedUserGame.game_id) {
+        throw new AppError('Spillet blev ikke fundet for denne bruger', 404);
+    }
+
+    return toOwnedGame(updatedUserGame);
 };
