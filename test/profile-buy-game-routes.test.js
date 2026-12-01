@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const AppError = require('../src/utils/AppError');
-const libraryService = require('../src/Services/libraryService');
+const purchaseService = require('../src/Services/purchaseService');
 const app = require('../src/app');
 
 process.env.JWT_SECRET = 'test-secret-with-at-least-32-characters!';
@@ -28,7 +28,7 @@ describe('POST /api/profile/me/games', () => {
     });
 
     it('returnerer 401 uden login-cookie', async () => {
-        const buyGameSpy = vi.spyOn(libraryService, 'buyGame');
+        const buyGameSpy = vi.spyOn(purchaseService, 'buyGame');
 
         const response = await request(app)
             .post('/api/profile/me/games')
@@ -40,7 +40,7 @@ describe('POST /api/profile/me/games', () => {
     });
 
     it('returnerer 400 ved ugyldigt gameId', async () => {
-        const buyGameSpy = vi.spyOn(libraryService, 'buyGame');
+        const buyGameSpy = vi.spyOn(purchaseService, 'buyGame');
 
         const response = await request(app)
             .post('/api/profile/me/games')
@@ -54,7 +54,7 @@ describe('POST /api/profile/me/games', () => {
 
     it('køber et spil og returnerer 201 med purchase-data', async () => {
         const purchase = { credits: 50, gameId: validGameId };
-        const buyGameSpy = vi.spyOn(libraryService, 'buyGame').mockResolvedValue(purchase);
+        const buyGameSpy = vi.spyOn(purchaseService, 'buyGame').mockResolvedValue(purchase);
 
         const response = await request(app)
             .post('/api/profile/me/games')
@@ -67,7 +67,7 @@ describe('POST /api/profile/me/games', () => {
     });
 
     it('returnerer 404 når spillet ikke findes', async () => {
-        vi.spyOn(libraryService, 'buyGame')
+        vi.spyOn(purchaseService, 'buyGame')
             .mockRejectedValue(new AppError('Game not found', 404));
 
         const response = await request(app)
@@ -80,7 +80,7 @@ describe('POST /api/profile/me/games', () => {
     });
 
     it('returnerer 409 når brugeren allerede ejer spillet', async () => {
-        vi.spyOn(libraryService, 'buyGame')
+        vi.spyOn(purchaseService, 'buyGame')
             .mockRejectedValue(new AppError('User already owns this game', 409));
 
         const response = await request(app)
@@ -93,7 +93,7 @@ describe('POST /api/profile/me/games', () => {
     });
 
     it('videresender fejl ved for få credits', async () => {
-        vi.spyOn(libraryService, 'buyGame')
+        vi.spyOn(purchaseService, 'buyGame')
             .mockRejectedValue(new AppError('Insufficient credits to spend', 400));
 
         const response = await request(app)
