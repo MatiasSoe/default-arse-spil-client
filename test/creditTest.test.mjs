@@ -1,5 +1,6 @@
 import { beforeAll, afterEach, afterAll, test, expect, vi } from "vitest";
-import { register, addCredits, spendCredits} from "../src/Services/accountService"
+import { register } from "../src/Services/accountService";
+import { addCredits, spendCredits } from "../src/Services/creditService";
 
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from "mongodb-memory-server";

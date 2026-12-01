@@ -2,8 +2,10 @@ import { beforeAll, afterEach, afterAll, test, expect, vi } from "vitest";
 import mongoose from "mongoose";
 import { MongoMemoryServer } from "mongodb-memory-server";
 
-import { register, addCredits, getAuthenticatedUser } from "../src/Services/accountService";
-import { buyGame, getOwnedGames } from "../src/Services/libraryService";
+import { register, getAuthenticatedUser } from "../src/Services/accountService";
+import { addCredits } from "../src/Services/creditService";
+import { buyGame } from "../src/Services/purchaseService";
+import { getOwnedGames } from "../src/Services/libraryService";
 
 import User from "../src/Models/userModel";
 import Game from "../src/Models/gameModel";
