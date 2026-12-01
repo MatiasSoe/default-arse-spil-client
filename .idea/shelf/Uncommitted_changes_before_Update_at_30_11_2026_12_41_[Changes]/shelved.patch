@@ -1,0 +1,18 @@
+Index: src/Controllers/accountController.js
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>const accountService = require('../Services/accountService');\r\nconst {\r\n    AUTH_COOKIE_NAME,\r\n    getAuthCookieOptions\r\n} = require('../config/auth');\r\n\r\nexports.handleRegister = async (req, res, next) => {\r\n    try {\r\n        const user = await accountService.register(req.body);\r\n        res.status(201).json({\r\n            message: 'Bruger oprettet',\r\n            user // Returner den oprettede bruger uden password\r\n        });\r\n    } catch (error) {\r\n        next(error);\r\n    }\r\n};\r\n\r\nexports.handleLogin = async (req, res, next) => {\r\n    try {\r\n        const { user, token } = await accountService.login(req.body);\r\n        res.cookie(AUTH_COOKIE_NAME, token, getAuthCookieOptions());\r\n        res.status(200).json({\r\n            message: 'Login gennemført',\r\n            user\r\n        });\r\n    } catch (error) {\r\n        next(error);\r\n    }\r\n};\r\n\r\nexports.handleLogout = (_req, res) => {\r\n    const { maxAge, ...clearCookieOptions } = getAuthCookieOptions();\r\n    res.clearCookie(AUTH_COOKIE_NAME, clearCookieOptions);\r\n    res.status(200).json({ message: 'Logget ud' });\r\n};\r\n\r\nexports.handleCurrentUser = async (req, res, next) => {\r\n    try {\r\n        const user = await accountService.getAuthenticatedUser(req.auth.userId);\r\n        res.status(200).json({ user });\r\n    } catch (error) {\r\n        next(error);\r\n    }\r\n};\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/Controllers/accountController.js b/src/Controllers/accountController.js
+--- a/src/Controllers/accountController.js	(revision 0d32b05fa2bb01c62118411fffab2feee828b305)
++++ b/src/Controllers/accountController.js	(date 1796038909147)
+@@ -43,4 +43,3 @@
+         next(error);
+     }
+ };
+-
+diff --git a/test/user-routes.test.mjs b/test/user-routes.test.js
+rename from test/user-routes.test.mjs
+rename to test/user-routes.test.js

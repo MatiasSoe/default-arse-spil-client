@@ -1,5 +1,7 @@
 const userRepository = require('../Repositories/userRepository');
+const gameRepository = require('../Repositories/gameRepository');
 const userGameRepository = require('../Repositories/userGameRepository');
+const accountService = require('./accountService');
 const AppError = require('../utils/AppError');
 
 const toOwnedGame = (userGame) => ({
@@ -24,4 +26,24 @@ exports.getOwnedGames = async (userId, search) => {
     return userGames
         .filter((entry) => entry.game_id)
         .map(toOwnedGame);
+};
+
+exports.buyGame = async (userId, gameId) => {
+    const game = await gameRepository.findById(gameId);
+    if (!game) {
+        throw new AppError('Game not found', 404);
+    }
+
+    const existingOwnership = await userGameRepository.findByUserAndGame(userId, game._id);
+    if (existingOwnership) {
+        throw new AppError('User already owns this game', 409);
+    }
+
+    const updatedUser = await accountService.spendCredits(userId, game.price);
+    await userGameRepository.createUserGame(userId, game._id);
+
+    return {
+        credits: updatedUser.credits,
+        gameId: game._id.toString()
+    };
 };
