@@ -13,6 +13,4 @@ const gameSchema = new mongoose.Schema({
     price: { type: Number, default: 150 }
 });
 
-module.exports = mongoose.model('Game', gameSchema);
-
-
+module.exports = mongoose.models.Game || mongoose.model('Game', gameSchema);

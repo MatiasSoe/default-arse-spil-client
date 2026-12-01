@@ -59,4 +59,13 @@ exports.handleGetMyGames = async (req, res, next) => {
     }
 };
 
+exports.handleBuyGame = async (req, res, next) => {
+    try {
+        const purchase = await libraryService.buyGame(req.auth.userId, req.body.gameId);
+        res.status(201).json({ purchase });
+    } catch (error) {
+        next(error);
+    }
+};
+
 //ikke nogen generel update metode endnu
