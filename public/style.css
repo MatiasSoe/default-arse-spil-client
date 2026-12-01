@@ -330,6 +330,19 @@ a {
     border-color: var(--text-secondary);
 }
 
+.btn-user-menu {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-user-menu:hover {
+    background-color: #3b82f6;
+}
+
 /* ===== HEADER NAVIGATION ===== */
 .top-header {
     display: flex;
@@ -364,6 +377,87 @@ a {
 .nav-link.active {
     color: var(--text-primary);
     border-bottom-color: var(--accent-primary);
+}
+
+/* ===== BRUGER-SEKTION AF HEADER ===== */
+.user-menu { position: relative; }
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+}
+
+.profile-dropdown .btn-user-menu {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.profile-dropdown[hidden] {
+    display: none;
+}
+
+.profile-toggle {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.username {
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+.profile:hover .username {
+    color: #60a5fa;
+}
+
+.credits {
+    color: #9ca3af;
+    font-size: 0.75rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #374151;
+    border: 2px solid #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: border-color 0.2s ease;
+}
+
+.profile:hover .avatar {
+    border-color: #3b82f6;
 }
 
 /* ===== HOVEDINDHOLD ===== */
