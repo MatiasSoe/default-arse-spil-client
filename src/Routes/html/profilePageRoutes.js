@@ -1,10 +1,10 @@
-const path = require('node:path');
 const express = require('express');
 const router = express.Router();
 const authenticateHtml = require('../../Middleware/authenticateHtml');
+const renderView = require('../../utils/renderView');
 
-router.get('/', authenticateHtml, (_req, res) => {
-    res.status(200).type('html').sendFile(path.join(__dirname, '../../Views/profile.html'));
+router.get('/', authenticateHtml, async (_req, res) => {
+    await renderView(res, 'profile.html', 'profile');
 });
 
 module.exports = router;
