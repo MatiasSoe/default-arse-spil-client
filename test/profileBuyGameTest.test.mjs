@@ -4,7 +4,7 @@ import { MongoMemoryServer } from "mongodb-memory-server";
 
 import { register, getAuthenticatedUser } from "../src/Services/accountService";
 import { addCredits } from "../src/Services/creditService";
-import { buyGame } from "../src/Services/purchaseService";
+import { buyGame, refundGame } from "../src/Services/purchaseService";
 import { getOwnedGames } from "../src/Services/libraryService";
 
 import User from "../src/Models/userModel";
@@ -187,4 +187,55 @@ test("rejects buying a game when user does not exist without creating ownership"
 
     const ownershipRecords = await UserGame.find({ game_id: game._id });
     expect(ownershipRecords).toHaveLength(0);
+});
+
+test("user can refund a game bought within 14 days and get credits back", async () => {
+    const account = await createTestUser(300);
+    const game = await createTestGame({ title: "Refundable Game", price: 150 });
+
+    await buyGame(account.id, game._id);
+    await refundGame(account.id, game._id);
+
+    const updatedUser = await getAuthenticatedUser(account.id);
+    const ownedGames = await getOwnedGames(account.id);
+
+    expect(updatedUser.credits).toBe(300);
+    expect(ownedGames).toHaveLength(0);
+});
+
+test("rejects refund when purchase is older than 14 days", async () => {
+    const account = await createTestUser(300);
+    const game = await createTestGame({ title: "Old Purchase", price: 150 });
+
+    await buyGame(account.id, game._id);
+
+    const over14DaysAgo = new Date(Date.now() - (14 * 24 * 60 * 60 * 1000 + 1000));
+    await UserGame.updateOne(
+        { user_id: account.id, game_id: game._id },
+        { $set: { purchasedAt: over14DaysAgo } }
+    );
+
+    await expect(refundGame(account.id, game._id)).rejects.toMatchObject({
+        message: "Refunderingsperioden på 14 dage er overskredet",
+        status: 400
+    });
+
+    const updatedUser = await getAuthenticatedUser(account.id);
+    const ownedGames = await getOwnedGames(account.id);
+
+    expect(updatedUser.credits).toBe(150);
+    expect(ownedGames).toHaveLength(1);
+});
+
+test("rejects refund when user does not own the game", async () => {
+    const account = await createTestUser(300);
+    const game = await createTestGame({ title: "Not Owned", price: 150 });
+
+    await expect(refundGame(account.id, game._id)).rejects.toMatchObject({
+        message: "Spillet blev ikke fundet i dit bibliotek",
+        status: 404
+    });
+
+    const updatedUser = await getAuthenticatedUser(account.id);
+    expect(updatedUser.credits).toBe(300);
 });

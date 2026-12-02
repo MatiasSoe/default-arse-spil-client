@@ -105,3 +105,69 @@ describe('POST /api/profile/me/games', () => {
         expect(response.body).toEqual({ error: 'Insufficient credits to spend' });
     });
 });
+
+describe('POST /api/profile/me/games/:gameId/refund', () => {
+    beforeEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('returnerer 401 uden login-cookie', async () => {
+        const refundGameSpy = vi.spyOn(purchaseService, 'refundGame');
+
+        const response = await request(app)
+            .post(`/api/profile/me/games/${validGameId}/refund`);
+
+        expect(response.status).toBe(401);
+        expect(response.body).toEqual({ error: 'Login påkrævet' });
+        expect(refundGameSpy).not.toHaveBeenCalled();
+    });
+
+    it('returnerer 400 ved ugyldigt gameId', async () => {
+        const refundGameSpy = vi.spyOn(purchaseService, 'refundGame');
+
+        const response = await request(app)
+            .post('/api/profile/me/games/ikke-et-gyldigt-id/refund')
+            .set('Cookie', createAuthCookie());
+
+        expect(response.status).toBe(400);
+        expect(response.body.error).toEqual(expect.any(String));
+        expect(refundGameSpy).not.toHaveBeenCalled();
+    });
+
+    it('refunderer et spil og returnerer 200 med refund-data', async () => {
+        const refund = { credits: 200, gameId: validGameId };
+        const refundGameSpy = vi.spyOn(purchaseService, 'refundGame').mockResolvedValue(refund);
+
+        const response = await request(app)
+            .post(`/api/profile/me/games/${validGameId}/refund`)
+            .set('Cookie', createAuthCookie());
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({ refund });
+        expect(refundGameSpy).toHaveBeenCalledWith(validUserId, validGameId);
+    });
+
+    it('returnerer 404 når spillet ikke er i brugerens bibliotek', async () => {
+        vi.spyOn(purchaseService, 'refundGame')
+            .mockRejectedValue(new AppError('Spillet blev ikke fundet i dit bibliotek', 404));
+
+        const response = await request(app)
+            .post(`/api/profile/me/games/${validGameId}/refund`)
+            .set('Cookie', createAuthCookie());
+
+        expect(response.status).toBe(404);
+        expect(response.body).toEqual({ error: 'Spillet blev ikke fundet i dit bibliotek' });
+    });
+
+    it('returnerer 400 når refundering er ældre end 14 dage', async () => {
+        vi.spyOn(purchaseService, 'refundGame')
+            .mockRejectedValue(new AppError('Refunderingsperioden på 14 dage er overskredet', 400));
+
+        const response = await request(app)
+            .post(`/api/profile/me/games/${validGameId}/refund`)
+            .set('Cookie', createAuthCookie());
+
+        expect(response.status).toBe(400);
+        expect(response.body).toEqual({ error: 'Refunderingsperioden på 14 dage er overskredet' });
+    });
+});

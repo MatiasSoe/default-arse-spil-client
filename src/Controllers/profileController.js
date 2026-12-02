@@ -71,6 +71,15 @@ exports.handleBuyGame = async (req, res, next) => {
     }
 };
 
+exports.handleRefundGame = async (req, res, next) => {
+    try {
+        const refund = await purchaseService.refundGame(req.auth.userId, req.params.gameId);
+        res.status(200).json({ refund });
+    } catch (error) {
+        next(error);
+    }
+};
+
 exports.handleGetProfileOverview = async (req, res, next) => {
     try {
         const overview = await profileService.getProfileOverview(req.auth.userId);

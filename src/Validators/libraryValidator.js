@@ -8,6 +8,10 @@ const buyGameSchema = joi.object({
     gameId: joi.string().trim().hex().length(24).required()
 });
 
+const gameIdParamSchema = joi.object({
+    gameId: joi.string().trim().hex().length(24).required()
+});
+
 exports.validateLibraryQuery = (req, res, next) => {
     const { error, value } = libraryQuerySchema.validate(req.query);
     if (error) {
@@ -36,5 +40,14 @@ exports.validateBuyGame = (req, res, next) => {
         return res.status(400).json({ error: error.details[0].message });
     }
     req.body = value;
+    next();
+};
+
+exports.validateGameIdParam = (req, res, next) => {
+    const { error, value } = gameIdParamSchema.validate(req.params);
+    if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+    }
+    req.params = value;
     next();
 };
