@@ -3,31 +3,20 @@
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
-  <component name="BackgroundAgentGlobalSettings">
-    <option name="selectedModelId" value="gpt-5.3-codex" />
-  </component>
   <component name="ChangeListManager">
-    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="Update af game-title i library">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_24-11-2026_14_11_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_24-11-2026_14_11__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_11_23_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_11_23__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_12_42_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_12_42__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_14_12_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24-11-2026_14_12__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24_11_2026_11_24_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_24_11_2026_11_24__Changes_.xml" beforeDir="false" />
+    <list default="true" id="9a1c5227-53c3-4f15-950e-e687b63a8a66" name="Changes" comment="TDD af køb spil samt route test færdiggjort samt tilknyttet det til frontend 'Køb' knap">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/library.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/library.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controllers/profileController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/profileController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controllers/libraryController.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controllers/libraryController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Models/userGameModel.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Models/userGameModel.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Repositories/userGameRepository.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Routes/html/libraryRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/html/libraryRoutes.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Routes/profileRoutes.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Routes/profileRoutes.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Services/purchaseService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/purchaseService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Services/libraryService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Services/libraryService.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Validators/libraryValidator.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/Validators/libraryValidator.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/profile-buy-game-routes.test.js" beforeDir="false" afterPath="$PROJECT_DIR$/test/profile-buy-game-routes.test.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Views/library.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/Views/library.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,7 +26,6 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_C:/Users/Coffee/WebstormProjects/default-arse-spil-client" value="3MgV7jhxH9fuPb2Gr2LqlFTOSaZ" />
-      <entry key="_C:/Users/laupe/WebstormProjects/default-arse-spil-client" value="3MuWkmVU4TvtJYOz59gEZ5h8QIR" />
     </persistenceIdMap>
   </component>
   <component name="FileTemplateManagerImpl">
@@ -50,7 +38,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="issue-#63-Bibliotek---Se-detaljer-om-et-spil-(frontend)" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -64,7 +52,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/MatiasSoe/default-arse-spil-client.git&quot;,
-    &quot;accountId&quot;: &quot;436004a9-21e1-4a3e-a461-e72895081779&quot;
+    &quot;accountId&quot;: &quot;ebf74e96-64db-48f2-b386-97706ceee21b&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -73,80 +61,81 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000180848625513" />
-      <entry key="MS500" value="1.6306149596748747" />
-      <entry key="S2" value="6.793271125226504" />
-      <entry key="S5" value="13.759517970610558" />
-      <entry key="S10" value="19.28996979967376" />
-      <entry key="S30" value="26.174889842023262" />
-      <entry key="S60" value="34.71624022814338" />
-      <entry key="M2" value="56.76244179152477" />
-      <entry key="M5" value="119.52722912019244" />
-      <entry key="M10" value="206.7896734624186" />
-      <entry key="M15" value="271.8725150969701" />
-      <entry key="M30" value="393.1516269639393" />
-      <entry key="H1" value="513.8395187372803" />
-      <entry key="H2" value="615.4628851070981" />
-      <entry key="H4" value="685.8517952224946" />
-      <entry key="D1" value="759.3082123329601" />
-      <entry key="W1" value="773.570063177107" />
+      <entry key="MS100" value="1.0029125155139018" />
+      <entry key="MS500" value="2.319530463348041" />
+      <entry key="S2" value="10.25112591428829" />
+      <entry key="S5" value="25.005301458318325" />
+      <entry key="S10" value="46.20498055116973" />
+      <entry key="S30" value="84.88053844632648" />
+      <entry key="S60" value="101.92509364747555" />
+      <entry key="M2" value="112.40899858592489" />
+      <entry key="M5" value="141.7053220499165" />
+      <entry key="M10" value="255.5268847709517" />
+      <entry key="M15" value="387.3825760219104" />
+      <entry key="M30" value="738.107573840478" />
+      <entry key="H1" value="1183.8207428564115" />
+      <entry key="H2" value="1582.2752474560384" />
+      <entry key="H4" value="1867.0223957750895" />
+      <entry key="D1" value="2446.814314760874" />
+      <entry key="W1" value="2747.6147601042962" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="5.129629784850494E-155" />
-      <entry key="S10" value="7.162143383687938E-78" />
-      <entry key="S30" value="1.9275887527454604E-26" />
-      <entry key="S60" value="1.3888374084309136E-13" />
-      <entry key="M2" value="3.8033058859499277E-7" />
-      <entry key="M5" value="0.0035759095437841695" />
-      <entry key="M10" value="0.10138282113664665" />
-      <entry key="M15" value="0.3332797525175688" />
-      <entry key="M30" value="1.1880266639733863" />
-      <entry key="H1" value="2.458030413682598" />
-      <entry key="H2" value="3.7332591319174186" />
-      <entry key="H4" value="4.694752619012028" />
-      <entry key="D1" value="5.752726382121729" />
-      <entry key="W1" value="5.963854075023768" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="1.2053759522028432E-213" />
+      <entry key="M5" value="8.990234734309451E-86" />
+      <entry key="M10" value="5.083427399698E-43" />
+      <entry key="M15" value="9.763460324109516E-29" />
+      <entry key="M30" value="2.0334036830396514E-14" />
+      <entry key="H1" value="3.215777269498687E-7" />
+      <entry key="H2" value="0.0013503224574700785" />
+      <entry key="H4" value="0.08928682709662111" />
+      <entry key="D1" value="2.9721416083176466" />
+      <entry key="W1" value="5.426939461814283" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9661109038099497" />
-      <entry key="MS500" value="1.619154197016212" />
-      <entry key="S2" value="6.780374485762865" />
-      <entry key="S5" value="13.748732876046123" />
-      <entry key="S10" value="19.282318352229705" />
-      <entry key="S30" value="26.171350586711807" />
-      <entry key="S60" value="34.71342654439289" />
-      <entry key="M2" value="56.75925022808367" />
-      <entry key="M5" value="119.52718073021903" />
-      <entry key="M10" value="206.8865296143874" />
-      <entry key="M15" value="272.20000618339384" />
-      <entry key="M30" value="394.3320470925429" />
-      <entry key="H1" value="516.2905002772683" />
-      <entry key="H2" value="619.1911481696369" />
-      <entry key="H4" value="690.5435370339883" />
-      <entry key="D1" value="765.0603482547043" />
-      <entry key="W1" value="779.5338304543441" />
+      <entry key="MS100" value="0.9687770519792912" />
+      <entry key="MS500" value="2.304620515279235" />
+      <entry key="S2" value="10.234383936498267" />
+      <entry key="S5" value="24.988719047394238" />
+      <entry key="S10" value="46.18967266114645" />
+      <entry key="S30" value="84.87122403264392" />
+      <entry key="S60" value="101.91951447807044" />
+      <entry key="M2" value="112.40592020484259" />
+      <entry key="M5" value="141.70351997543443" />
+      <entry key="M10" value="255.52477696650183" />
+      <entry key="M15" value="387.3802381116532" />
+      <entry key="M30" value="738.1052044711987" />
+      <entry key="H1" value="1183.8188414923457" />
+      <entry key="H2" value="1582.275339293666" />
+      <entry key="H4" value="1867.1108948801877" />
+      <entry key="D1" value="2449.7860157681607" />
+      <entry key="W1" value="2753.041601153747" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6,
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3MBUgmB7kiZXH3DGeNW5JLZhV4S" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
-  </component>
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
-        <option name="fusionEnabled" value="false" />
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
         <option name="modeId" value="Ask" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="gpt-5.3-codex" />
+            <option name="modelValue" value="ensemble" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
@@ -159,47 +148,39 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Node.js.seedGames.js.executor&quot;: &quot;Run&quot;,
-    &quot;Node.js.server.js.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Vitest.account-routes.test.js.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.creditTest.test.mjs.executor&quot;: &quot;Run&quot;,
-    &quot;Vitest.user-routes.test.mjs.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;refund-spil&quot;,
-    &quot;javascript.nodejs.core.library.configured.version&quot;: &quot;26.13.1&quot;,
-    &quot;javascript.nodejs.core.library.typings.version&quot;: &quot;26.6.11&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_interpreter_path&quot;: &quot;node&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\laupe\\AppData\\Local\\Programs\\WebStorm\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.seedGames.js.executor": "Run",
+    "Node.js.server.js.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Vitest.account-routes.test.js.executor": "Run",
+    "Vitest.creditTest.test.mjs.executor": "Run",
+    "Vitest.profile-buy-game-routes.test.js.executor": "Run",
+    "Vitest.profileBuyGameTest.test.mjs.executor": "Run",
+    "Vitest.user can buy a game when they have enough credits.executor": "Run",
+    "Vitest.user-routes.test.mjs.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "issue-#63-Bibliotek---Se-detaljer-om-et-spil",
+    "javascript.nodejs.core.library.configured.version": "24.21.0",
+    "javascript.nodejs.core.library.typings.version": "24.19.2",
+    "javascript.preferred.runtime.type.id": "node",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "C:/Users/Matia/AppData/Roaming/JetBrains/WebStorm2026.2/node/versions/24.21.0/node",
+    "nodejs_package_manager_path": "npm",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\WebStorm 2026.2.1\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Node.js.server.js">
-    <configuration name="account-routes.test.js" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
-      <node-interpreter value="project" />
-      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
-      <working-dir value="$PROJECT_DIR$" />
-      <vitest-options value="--run" />
-      <envs />
-      <scope-kind value="TEST_FILE" />
-      <test-file value="$PROJECT_DIR$/test/account-routes.test.js" />
-      <method v="2" />
-    </configuration>
     <configuration name="creditTest.test.mjs" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
@@ -210,17 +191,37 @@
       <test-file value="$PROJECT_DIR$/test/creditTest.test.mjs" />
       <method v="2" />
     </configuration>
-    <configuration name="user-routes.test.mjs" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+    <configuration name="profile-buy-game-routes.test.js" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
       <node-interpreter value="project" />
       <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
       <working-dir value="$PROJECT_DIR$" />
       <vitest-options value="--run" />
       <envs />
       <scope-kind value="TEST_FILE" />
-      <test-file value="$PROJECT_DIR$/test/user-routes.test.mjs" />
+      <test-file value="$PROJECT_DIR$/test/profile-buy-game-routes.test.js" />
       <method v="2" />
     </configuration>
-    <configuration name="seedGames.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/FillDatabaseWithGames/seedGames.js" working-dir="$PROJECT_DIR$/FillDatabaseWithGames">
+    <configuration name="profileBuyGameTest.test.mjs" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST_FILE" />
+      <test-file value="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" />
+      <method v="2" />
+    </configuration>
+    <configuration name="user can buy a game when they have enough credits" type="JavaScriptTestRunnerVitest" temporary="true" nameIsGenerated="true">
+      <node-interpreter value="project" />
+      <vitest-package value="$PROJECT_DIR$/node_modules/vitest" />
+      <working-dir value="$PROJECT_DIR$" />
+      <vitest-options value="--run" />
+      <envs />
+      <scope-kind value="TEST" />
+      <test-file value="$PROJECT_DIR$/test/profileBuyGameTest.test.mjs" />
+      <test-names>
+        <test-name value="user can buy a game when they have enough credits" />
+      </test-names>
       <method v="2" />
     </configuration>
     <configuration name="server.js" type="NodeJSConfigurationType" temporary="true" nameIsGenerated="true" path-to-js-file="$PROJECT_DIR$/server.js" working-dir="$PROJECT_DIR$">
@@ -229,17 +230,17 @@
     <recent_temporary>
       <list>
         <item itemvalue="Node.js.server.js" />
+        <item itemvalue="Vitest.profileBuyGameTest.test.mjs" />
+        <item itemvalue="Vitest.profile-buy-game-routes.test.js" />
         <item itemvalue="Vitest.creditTest.test.mjs" />
-        <item itemvalue="Vitest.account-routes.test.js" />
-        <item itemvalue="Vitest.user-routes.test.mjs" />
-        <item itemvalue="Node.js.seedGames.js" />
+        <item itemvalue="Vitest.user can buy a game when they have enough credits" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-WS-263.7307.348" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145" />
       </set>
     </attachedChunks>
   </component>
@@ -253,9 +254,6 @@
       <workItem from="1794823568324" duration="5230000" />
       <workItem from="1795084392323" duration="217000" />
       <workItem from="1795426202193" duration="764000" />
-      <workItem from="1796199949685" duration="1158000" />
-      <workItem from="1796201134843" duration="154000" />
-      <workItem from="1796201306921" duration="1006000" />
     </task>
     <task id="LOCAL-00001" summary="Opsat struktur">
       <option name="closed" value="true" />
@@ -313,7 +311,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796038867790</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="Rettet redirect">
+      <option name="closed" value="true" />
+      <created>1796039095039</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1796039095039</updated>
+    </task>
+    <task id="LOCAL-00009" summary="TDD af køb spil">
+      <option name="closed" value="true" />
+      <created>1796117115820</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1796117115820</updated>
+    </task>
+    <task id="LOCAL-00010" summary="TDD af køb spil samt route test færdiggjort samt tilknyttet det til frontend 'Køb' knap">
+      <option name="closed" value="true" />
+      <created>1796118752675</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796118752675</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -325,6 +347,9 @@
     <MESSAGE value="Mere Readme.md changes" />
     <MESSAGE value="Mere Readme.md changes med json" />
     <MESSAGE value="Tilføjet frontend til vising af brugersn bibliotek" />
-    <option name="LAST_COMMIT_MESSAGE" value="Tilføjet frontend til vising af brugersn bibliotek" />
+    <MESSAGE value="Rettet redirect" />
+    <MESSAGE value="TDD af køb spil" />
+    <MESSAGE value="TDD af køb spil samt route test færdiggjort samt tilknyttet det til frontend 'Køb' knap" />
+    <option name="LAST_COMMIT_MESSAGE" value="TDD af køb spil samt route test færdiggjort samt tilknyttet det til frontend 'Køb' knap" />
   </component>
 </project>

@@ -20,6 +20,15 @@ const userGameSchema = new mongoose.Schema(
             type: String,
             trim: true,
             default: null
+        },
+        playTimeMinutes: {
+            type: Number,
+            default: 0,
+            min: 0
+        },
+        lastPlayedAt: {
+            type: Date,
+            default: null
         }
     },
     {

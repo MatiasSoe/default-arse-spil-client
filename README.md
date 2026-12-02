@@ -53,6 +53,8 @@ project-root/
 | GET | `/api/profile/me/games` | Hent alle spil i eget bibliotek | 200 OK |
 | GET | `/api/profile/me/games?search=ow` | Søg efter spil i eget bibliotek der starter med `ow` | 200 OK |
 | GET | `/api/profile/me/games?search=...` | Ugyldig query-parameter | 400 bad request |
+| GET | `/api/profile/me/games/:gameId` | Hent personlige detaljer for et ejet spil i eget bibliotek | 200 OK |
+| POST | `/api/profile/me/games/:gameId/play` | Registrer at brugeren spiller et ejet spil (opdaterer `lastPlayedAt` og evt. spilletid) | 200 OK |
 | POST | `/api/profile/me/games/:gameId/refund` | Refundér et købt spil inden for 14 dage, fjern det fra biblioteket og returnér credits | 200 OK |
 | POST | `/api/profile/me/games/:gameId/refund` | Refundering overskrider 14 dage | 400 bad request |
 

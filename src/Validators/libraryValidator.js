@@ -12,6 +12,14 @@ const gameIdParamSchema = joi.object({
     gameId: joi.string().trim().hex().length(24).required()
 });
 
+const updateGameTitleSchema = joi.object({
+    title: joi.string().trim().min(1).max(100).required()
+});
+
+const playGameSchema = joi.object({
+    minutes: joi.number().integer().min(0).max(1440).default(0)
+});
+
 exports.validateLibraryQuery = (req, res, next) => {
     const { error, value } = libraryQuerySchema.validate(req.query);
     if (error) {
@@ -21,12 +29,17 @@ exports.validateLibraryQuery = (req, res, next) => {
     next();
 };
 
-const updateGameTitleSchema = joi.object({
-    title: joi.string().trim().min(1).max(100).required()
-});
-
 exports.validateGameTitleUpdate = (req, res, next) => {
     const { error, value } = updateGameTitleSchema.validate(req.body);
+    if (error) {
+        return res.status(400).json({ error: error.details[0].message });
+    }
+    req.validatedBody = value;
+    next();
+};
+
+exports.validatePlayGame = (req, res, next) => {
+    const { error, value } = playGameSchema.validate(req.body || {});
     if (error) {
         return res.status(400).json({ error: error.details[0].message });
     }
