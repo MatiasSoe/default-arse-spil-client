@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAMP - Spildetaljer</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/libraryGameInfo.js" defer></script>
+    <script src="/logout.js" defer></script>
+    <script src="/credits.js" defer></script>
+</head>
+<body>
+
+<header class="top-header">
+    <a href="/general/navigation/home" class="logo">
+        <span class="logo-circles"></span>
+        <span class="logo-text">DAMP</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/library/" class="nav-link active">Bibliotek</a>
+        <a href="/store/" class="nav-link">Store</a>
+        <a href="/profile/" class="nav-link">Profil</a>
+    </nav>
+
+    <!-- User Profile & Credits -->
+    <div class="user-menu">
+        <button class="profile profile-toggle"
+                id="profile-menu-toggle"
+                aria-expanded="false"
+                aria-controls="profile-dropdown">
+        <span class="profile-info">
+            <span class="username" id="user-username"></span>
+            <span class="credits" id="user-credits"></span>
+        </span>
+            <span class="avatar">B</span>
+        </button>
+
+        <div class="profile-dropdown" id="profile-dropdown" hidden>
+            <button type="button" onclick="window.location.href='/profile/'" class="btn btn-user-menu">Min profil</button>
+            <button class="btn btn-user-menu" id="logout-button">Log ud</button>
+        </div>
+    </div>
+</header>
+
+<main class="main-container">
+    <a href="/library/" class="back-link">← Tilbage til biblioteket</a>
+
+    <section id="library-game-error" class="library-empty-state hidden" role="alert">
+        <h2>Spillet kunne ikke indlæses</h2>
+        <p id="library-game-error-text">Spillet blev ikke fundet i dit bibliotek.</p>
+        <div class="library-empty-actions">
+            <a href="/library/" class="btn btn-primary">Gå tilbage til biblioteket</a>
+        </div>
+    </section>
+
+    <section id="library-game-details" class="game-details-container">
+        <!-- Spillets billede -->
+        <div class="game-image-container">
+            <img
+                id="game-image"
+                class="game-detail-image"
+                src=""
+                alt="Spillets forsidebillede"
+            >
+        </div>
+
+        <!-- Spillets info & personlige detaljer -->
+        <div class="game-content">
+            <div class="game-header">
+                <span class="game-label">I DIT BIBLIOTEK</span>
+                <h1 id="game-title">Indlæser...</h1>
+                <p id="game-original-title" class="game-original-title hidden"></p>
+            </div>
+
+            <!-- Personlige handlinger: Spil & Refundér -->
+            <div class="library-game-actions">
+                <button type="button" id="play-game-btn" class="btn btn-buy">
+                    Spil
+                </button>
+                <button type="button" id="refund-game-btn" class="btn btn-danger-outline">
+                    Refundér spil
+                </button>
+            </div>
+            <p id="game-action-status" class="status-message" role="status" aria-live="polite"></p>
+
+            <!-- Personlig spildata -->
+            <div class="personal-stats-section">
+                <h2 class="details-subheading">Din aktivitet</h2>
+                <div class="game-information personal-stats-grid">
+                    <div class="info-item">
+                        <span class="info-label">Spilletid</span>
+                        <span id="game-playtime" class="info-value">0 min</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sidst spillet</span>
+                        <span id="game-last-played" class="info-value">Ikke spillet endnu</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Købt d.</span>
+                        <span id="game-purchased-at" class="info-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nickname til spillet -->
+            <div class="nickname-section">
+                <h2 class="details-subheading">Personligt nickname</h2>
+                <form id="nickname-form" class="nickname-form">
+                    <div class="nickname-input-row">
+                        <input
+                            type="text"
+                            id="nickname-input"
+                            class="library-search-input"
+                            placeholder="Giv spillet et personligt navn..."
+                            maxlength="100"
+                            autocomplete="off"
+                            aria-label="Personligt nickname til spillet"
+                        >
+                        <button type="submit" id="save-nickname-btn" class="btn btn-primary">
+                            Gem nickname
+                        </button>
+                        <button type="button" id="reset-nickname-btn" class="btn btn-secondary hidden">
+                            Nulstil
+                        </button>
+                    </div>
+                    <p id="nickname-status" class="status-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <!-- Beskrivelse -->
+            <div class="game-description-container">
+                <h2>Om spillet</h2>
+                <p id="game-description"></p>
+            </div>
+
+            <!-- Spilmetadata -->
+            <div class="game-information">
+                <div class="info-item">
+                    <span class="info-label">Genre</span>
+                    <span id="game-genre" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Platform</span>
+                    <span id="game-platform" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Udgiver</span>
+                    <span id="game-publisher" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Udvikler</span>
+                    <span id="game-developer" class="info-value"></span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Udgivelsesdato</span>
+                    <span id="game-release-date" class="info-value"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

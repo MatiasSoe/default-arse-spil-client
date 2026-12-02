@@ -1145,3 +1145,81 @@ a {
         max-width: none;
     }
 }
+
+/* ===== BIBLIOTEK SPILDETALJE SIDE ===== */
+.game-original-title {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 6px;
+}
+
+.library-game-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.btn-danger-outline {
+    background-color: transparent;
+    color: #f87171;
+    border: 1px solid rgba(248, 113, 113, 0.45);
+}
+
+.btn-danger-outline:hover {
+    background-color: rgba(248, 113, 113, 0.12);
+    border-color: #f87171;
+}
+
+.details-subheading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.personal-stats-section {
+    margin-top: 12px;
+}
+
+.personal-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nickname-section {
+    margin-bottom: 28px;
+    padding: 18px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.nickname-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nickname-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nickname-input-row .library-search-input {
+    flex: 1 1 220px;
+}
+
+@media (max-width: 768px) {
+    .personal-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .library-game-actions .btn,
+    .nickname-input-row .btn {
+        width: 100%;
+    }
+}

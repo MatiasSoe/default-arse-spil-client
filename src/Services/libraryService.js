@@ -5,10 +5,32 @@ const AppError = require('../utils/AppError');
 const toOwnedGame = (userGame) => ({
     id: userGame.game_id._id.toString(),
     title: userGame.customTitle || userGame.game_id.title,
+    originalTitle: userGame.game_id.title,
+    customTitle: userGame.customTitle ?? null,
     thumbnail: userGame.game_id.thumbnail,
     genre: userGame.game_id.genre,
     platform: userGame.game_id.platform,
-    purchasedAt: userGame.purchasedAt
+    purchasedAt: userGame.purchasedAt,
+    playTimeMinutes: userGame.playTimeMinutes ?? 0,
+    lastPlayedAt: userGame.lastPlayedAt ?? null
+});
+
+const toOwnedGameDetails = (userGame) => ({
+    id: userGame.game_id._id.toString(),
+    title: userGame.customTitle || userGame.game_id.title,
+    originalTitle: userGame.game_id.title,
+    customTitle: userGame.customTitle ?? null,
+    thumbnail: userGame.game_id.thumbnail,
+    short_description: userGame.game_id.short_description ?? '',
+    genre: userGame.game_id.genre,
+    platform: userGame.game_id.platform ?? '',
+    publisher: userGame.game_id.publisher ?? '',
+    developer: userGame.game_id.developer ?? '',
+    release_date: userGame.game_id.release_date ?? '',
+    price: userGame.game_id.price,
+    purchasedAt: userGame.purchasedAt,
+    playTimeMinutes: userGame.playTimeMinutes ?? 0,
+    lastPlayedAt: userGame.lastPlayedAt ?? null
 });
 
 exports.getOwnedGames = async (userId, search) => {
@@ -26,6 +48,44 @@ exports.getOwnedGames = async (userId, search) => {
         .map(toOwnedGame);
 };
 
+exports.getOwnedGameDetails = async (userId, gameId) => {
+    const user = await userRepository.getUserById(userId);
+    if (!user) {
+        throw new AppError('Brugeren blev ikke fundet', 404);
+    }
+
+    const userGame = await userGameRepository.findOwnedGameByUserAndGameId(userId, gameId);
+    if (!userGame || !userGame.game_id) {
+        throw new AppError('Spillet blev ikke fundet i dit bibliotek', 404);
+    }
+
+    return toOwnedGameDetails(userGame);
+};
+
+exports.playOwnedGame = async (userId, gameId, addedMinutes = 0) => {
+    const user = await userRepository.getUserById(userId);
+    if (!user) {
+        throw new AppError('Brugeren blev ikke fundet', 404);
+    }
+
+    const normalizedMinutes = typeof addedMinutes === 'number' && Number.isFinite(addedMinutes) && addedMinutes > 0
+        ? Math.floor(addedMinutes)
+        : 0;
+
+    const updatedUserGame = await userGameRepository.recordGamePlay(
+        userId,
+        gameId,
+        new Date(),
+        normalizedMinutes
+    );
+
+    if (!updatedUserGame || !updatedUserGame.game_id) {
+        throw new AppError('Spillet blev ikke fundet i dit bibliotek', 404);
+    }
+
+    return toOwnedGameDetails(updatedUserGame);
+};
+
 exports.updateOwnedGameTitle = async (userId, gameId, newTitle) => {
     const trimmedTitle = typeof newTitle === 'string' ? newTitle.trim() : '';
     if (!trimmedTitle) {
@@ -37,5 +97,5 @@ exports.updateOwnedGameTitle = async (userId, gameId, newTitle) => {
         throw new AppError('Spillet blev ikke fundet for denne bruger', 404);
     }
 
-    return toOwnedGame(updatedUserGame);
+    return toOwnedGameDetails(updatedUserGame);
 };

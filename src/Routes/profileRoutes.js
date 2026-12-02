@@ -10,6 +10,7 @@ const { uploadAvatar } = require('../Middleware/uploadAvatar');
 const {
     validateLibraryQuery,
     validateGameTitleUpdate,
+    validatePlayGame,
     validateBuyGame,
     validateGameIdParam
 } = require('../Validators/libraryValidator');
@@ -18,8 +19,10 @@ router.get('/me', authenticate, profileController.handleGetMyProfile);
 router.patch('/me', authenticate, validateUpdateData, profileController.handleUpdateProfile);
 router.patch('/me/avatar', authenticate, uploadAvatar.single('avatar'), profileController.handleUploadAvatar);
 router.get('/me/games', authenticate, validateLibraryQuery, profileController.handleGetMyGames);
-router.patch('/me/games/:gameId', authenticate, validateGameTitleUpdate, libraryController.handleUpdateGameTitle);
+router.get('/me/games/:gameId', authenticate, validateGameIdParam, libraryController.handleGetOwnedGameDetails);
+router.patch('/me/games/:gameId', authenticate, validateGameIdParam, validateGameTitleUpdate, libraryController.handleUpdateGameTitle);
 router.post('/me/games', authenticate, validateBuyGame, profileController.handleBuyGame);
+router.post('/me/games/:gameId/play', authenticate, validateGameIdParam, validatePlayGame, libraryController.handlePlayGame);
 router.post('/me/games/:gameId/refund', authenticate, validateGameIdParam, profileController.handleRefundGame);
 router.get('/me/overview', authenticate, profileController.handleGetProfileOverview);
 router.post('/me/addCredits', authenticate, profileController.handleAddCredits)

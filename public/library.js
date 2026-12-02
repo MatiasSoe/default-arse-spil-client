@@ -48,28 +48,21 @@ document.addEventListener('DOMContentLoaded', () => {
         playBtn.type = 'button';
         playBtn.className = 'btn btn-primary play-button';
         playBtn.textContent = 'Spil';
+        if (game.id !== undefined && game.id !== null) {
+            playBtn.dataset.gameId = String(game.id);
+        }
         playBtn.dataset.title = game.title || 'spil';
 
         const infoBtn = document.createElement('button');
         infoBtn.type = 'button';
         infoBtn.className = 'btn btn-secondary info-button';
-        infoBtn.textContent = 'Info';
+        infoBtn.textContent = 'Detaljer';
         if (game.id !== undefined && game.id !== null) {
             infoBtn.dataset.gameId = String(game.id);
         }
 
-        const refundBtn = document.createElement('button');
-        refundBtn.type = 'button';
-        refundBtn.className = 'btn btn-secondary refund-button';
-        refundBtn.textContent = 'Refundér';
-        if (game.id !== undefined && game.id !== null) {
-            refundBtn.dataset.gameId = String(game.id);
-        }
-        refundBtn.dataset.title = game.title || 'spil';
-
         overlay.appendChild(playBtn);
         overlay.appendChild(infoBtn);
-        overlay.appendChild(refundBtn);
         cover.appendChild(overlay);
 
         const info = document.createElement('div');
@@ -94,13 +87,17 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     };
 
-    const refundGame = async (gameId, button, gameTitle) => {
+    const playGame = async (gameId, button, gameTitle) => {
         button.disabled = true;
-        button.textContent = 'Refunderer...';
+        setStatus(`Starter "${gameTitle}"...`);
 
         try {
-            const response = await fetch(`/api/profile/me/games/${encodeURIComponent(gameId)}/refund`, {
-                method: 'POST'
+            const response = await fetch(`/api/profile/me/games/${encodeURIComponent(gameId)}/play`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({})
             });
 
             if (response.status === 401) {
@@ -110,23 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const data = await response.json();
             if (!response.ok) {
-                throw new Error(data.error || 'Kunne ikke refundere spillet');
+                throw new Error(data.error || 'Kunne ikke starte spillet');
             }
 
-            const refund = data.refund || {};
-            if (typeof refund.credits === 'number') {
-                document.dispatchEvent(new CustomEvent('credits-updated', {
-                    detail: { credits: refund.credits }
-                }));
-            }
-
-            setStatus(`"${gameTitle}" blev refunderet.`);
-            await loadLibraryGames(searchInput.value);
+            setStatus(`Starter "${gameTitle}"...`);
         } catch (error) {
-            console.error('Fejl ved refundering af spil:', error);
-            alert(error.message || 'Kunne ikke refundere spillet');
+            console.error('Fejl ved start af spil:', error);
+            setStatus(error.message || 'Kunne ikke starte spillet lige nu.', true);
+        } finally {
             button.disabled = false;
-            button.textContent = 'Refundér';
         }
     };
 
@@ -142,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (searchQuery) {
                 emptyTitleEl.textContent = `Ingen spil matcher "${searchQuery}"`;
-                emptyTextEl.textContent = 'Søgningen finder spil, hvis titel starter med din søgetekst. Prøv et andet søgeord.';
+                emptyTextEl.textContent = 'Søgningen finder spil, hvis titel eller nickname starter med din søgetekst. Prøv et andet søgeord.';
                 storeLinkEl.classList.add('hidden');
                 resetBtnEl.classList.remove('hidden');
             } else {
@@ -235,29 +224,26 @@ document.addEventListener('DOMContentLoaded', () => {
     resetBtnEl.addEventListener('click', resetSearch);
 
     gridEl.addEventListener('click', (event) => {
-        const refundBtn = event.target.closest('.refund-button');
-        if (refundBtn && refundBtn.dataset.gameId) {
-            const gameTitle = refundBtn.dataset.title || 'spil';
-            const shouldRefund = window.confirm(
-                `Vil du refundere "${gameTitle}"? Købet skal være inden for de sidste 14 dage.`
-            );
-            if (!shouldRefund) {
-                return;
+        const playBtn = event.target.closest('.play-button');
+        if (playBtn) {
+            const gameTitle = playBtn.dataset.title || 'spil';
+            if (playBtn.dataset.gameId) {
+                void playGame(playBtn.dataset.gameId, playBtn, gameTitle);
+            } else {
+                setStatus(`Starter "${gameTitle}"...`);
             }
-            void refundGame(refundBtn.dataset.gameId, refundBtn, gameTitle);
             return;
         }
 
         const infoBtn = event.target.closest('.info-button');
         if (infoBtn && infoBtn.dataset.gameId) {
-            window.location.href = `/store/game/${encodeURIComponent(infoBtn.dataset.gameId)}`;
+            window.location.href = `/library/game/${encodeURIComponent(infoBtn.dataset.gameId)}`;
             return;
         }
 
-        const playBtn = event.target.closest('.play-button');
-        if (playBtn) {
-            const gameTitle = playBtn.dataset.title || 'spil';
-            setStatus(`Starter "${gameTitle}"...`);
+        const card = event.target.closest('.game-card');
+        if (card && card.dataset.gameId) {
+            window.location.href = `/library/game/${encodeURIComponent(card.dataset.gameId)}`;
         }
     });
 
