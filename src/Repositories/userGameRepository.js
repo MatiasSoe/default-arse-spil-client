@@ -16,6 +16,13 @@ exports.findByUserAndGame = async (userId, gameId) => {
     });
 };
 
+exports.deleteByUserAndGame = async (userId, gameId) => {
+    return await UserGame.findOneAndDelete({
+        user_id: userId,
+        game_id: gameId
+    });
+};
+
 exports.findOwnedGamesByUserId = async (userId, search) => {
     const populateOptions = { path: 'game_id' };
 
@@ -37,5 +44,4 @@ exports.updateCustomTitle = async (userId, gameId, customTitle) => {
         { returnDocument: 'after' }
     ).populate('game_id');
 };
-
 
