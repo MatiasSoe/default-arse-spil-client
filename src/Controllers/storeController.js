@@ -1,9 +1,9 @@
-const path = require('node:path');
+const renderView = require('../utils/renderView');
 
-exports.getStorePage = async (req, res) => {
-    res.status(200).type("html").sendFile(path.join(__dirname, '../Views/store.html'));
+exports.getStorePage = async (_req, res) => {
+    await renderView(res, 'store.html', 'store');
 }
 
-exports.getGameInfo = async (req, res) => {
-    res.status(200).type("html").sendFile(path.join(__dirname, '../Views/gameInfo.html'));
+exports.getGameInfo = async (_req, res) => {
+    await renderView(res, 'gameInfo.html', 'store');
 }

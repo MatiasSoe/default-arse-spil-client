@@ -1,12 +1,12 @@
-const path = require('node:path');
 const libraryService = require('../Services/libraryService');
+const renderView = require('../utils/renderView');
 
 exports.getLibraryPage = async (_req, res) => {
-    res.status(200).type('html').sendFile(path.join(__dirname, '../Views/library.html'));
+    await renderView(res, 'library.html', 'library');
 };
 
 exports.getLibraryGamePage = async (_req, res) => {
-    res.status(200).type('html').sendFile(path.join(__dirname, '../Views/libraryGameInfo.html'));
+    await renderView(res, 'libraryGameInfo.html', 'library');
 };
 
 exports.handleGetOwnedGameDetails = async (req, res, next) => {

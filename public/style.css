@@ -456,6 +456,14 @@ a {
     transition: border-color 0.2s ease;
 }
 
+.avatar-image {
+    object-fit: cover;
+}
+
+.avatar-fallback {
+    flex-shrink: 0;
+}
+
 .profile:hover .avatar {
     border-color: #3b82f6;
 }
