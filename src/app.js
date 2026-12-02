@@ -29,7 +29,11 @@ app.use('/profile', profilePageRoutes);
 app.use('/general/navigation', generalRoutes);
 
 
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads'), {
+    setHeaders: (res) => {
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+    }
+}));
 app.use(express.static("public/static"))
 app.use(express.static("public"));
 

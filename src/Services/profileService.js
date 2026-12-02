@@ -1,9 +1,14 @@
 const fs = require("fs/promises");
 const path = require("path");
+const crypto = require("crypto");
+const sharp = require("sharp");
 const userRepository = require("../Repositories/userRepository");
 const passwordHasher = require("../utils/passwordHasher");
 const AppError = require("../utils/AppError");
 const { AVATAR_UPLOAD_DIR } = require("../Middleware/uploadAvatar");
+
+const ALLOWED_IMAGE_FORMATS = new Set(['jpeg', 'png', 'webp']);
+const MAX_INPUT_PIXELS = 25_000_000; // Beskytter mod decompression bombs (f.eks. 20000x20000 px)
 
 const toProfile = (user) => ({
     id: user._id,
@@ -64,20 +69,43 @@ exports.UpdateProfile = async (profileData, userId) => {
 };
 
 exports.updateAvatar = async (userId, file) => {
-    if (!file) {
+    if (!file || !file.buffer) {
         throw new AppError('Ingen billedfil blev uploadet', 400);
     }
 
     const existingUser = await userRepository.getUserById(userId);
     if (!existingUser) {
-        await fs.unlink(file.path).catch(() => {});
         throw new AppError('Profilen blev ikke fundet', 404);
     }
 
-    const newImageUrl = `/uploads/avatars/${file.filename}`;
+    const fileName = `${userId}-${Date.now()}-${crypto.randomUUID()}.webp`;
+    const outputPath = path.join(AVATAR_UPLOAD_DIR, fileName);
+
+    try {
+        // 1. Tjek filens faktiske indhold/signatur (ikke kun clientens Content-Type header)
+        const metadata = await sharp(file.buffer, { limitInputPixels: MAX_INPUT_PIXELS }).metadata();
+        if (!ALLOWED_IMAGE_FORMATS.has(metadata.format)) {
+            throw new AppError('Kun JPEG, PNG og WebP billeder er tilladt', 400);
+        }
+
+        // 2. Re-encode til ren WebP: fjerner EXIF/GPS-metadata og evt. skjult payload
+        await sharp(file.buffer, { limitInputPixels: MAX_INPUT_PIXELS })
+            .rotate()
+            .resize(512, 512, { fit: 'cover' })
+            .webp({ quality: 80 })
+            .toFile(outputPath);
+    } catch (error) {
+        await fs.unlink(outputPath).catch(() => {});
+        if (error instanceof AppError) {
+            throw error;
+        }
+        throw new AppError('Ugyldig eller beskadiget billedfil', 400);
+    }
+
+    const newImageUrl = `/uploads/avatars/${fileName}`;
     const updatedUser = await userRepository.updateUser({ imageUrl: newImageUrl }, userId);
     if (!updatedUser) {
-        await fs.unlink(file.path).catch(() => {});
+        await fs.unlink(outputPath).catch(() => {});
         throw new AppError('Profilbilledet blev ikke opdateret', 400);
     }
 
@@ -97,4 +125,4 @@ exports.getProfileOverview = async (userId) => {
         imageUrl: user.imageUrl,
         credits: user.credits ?? 0
     };
-}
+};

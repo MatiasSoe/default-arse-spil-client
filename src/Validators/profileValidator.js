@@ -4,7 +4,6 @@ const updateProfileSchema = joi.object({
     description: joi.string().trim().allow('').max(500),
     username: joi.string().trim().min(3).max(30),
     email: joi.string().email(),
-    imageUrl: joi.string().allow(''),
     password: joi.string().trim().min(3).max(30),
 });
 
@@ -16,4 +15,3 @@ exports.validateUpdateData = (req, res, next) => {
     req.body = value;
     next();
 };
-
