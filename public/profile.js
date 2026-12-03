@@ -189,8 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 setStatus(profileStatus, 'Adgangskoderne er ikke ens.', 'error');
                 return;
             }
-            if (password.length < 3 || password.length > 30) {
-                setStatus(profileStatus, 'Adgangskoden skal være mellem 3 og 30 tegn.', 'error');
+            if (password.length < 8 || password.length > 30) {
+                setStatus(profileStatus, 'Adgangskoden skal være mellem 8 og 30 tegn.', 'error');
                 return;
             }
         }
