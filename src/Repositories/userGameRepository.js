@@ -71,3 +71,11 @@ exports.recordGamePlay = async (userId, gameId, playedAt = new Date(), addedMinu
         { returnDocument: 'after' }
     ).populate('game_id');
 };
+
+exports.updateFavoriteStatus = async (userId, gameId, isFavorite) => {
+    return await UserGame.findOneAndUpdate(
+        { user_id: userId, game_id: gameId, isFavorite: { $ne: isFavorite } },
+        { $set: { isFavorite } },
+        { returnDocument: 'after' }
+    );
+};

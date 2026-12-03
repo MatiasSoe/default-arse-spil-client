@@ -19,6 +19,8 @@ router.get('/me', authenticate, profileController.handleGetMyProfile);
 router.patch('/me', authenticate, validateUpdateData, profileController.handleUpdateProfile);
 router.patch('/me/avatar', authenticate, uploadAvatar.single('avatar'), profileController.handleUploadAvatar);
 router.get('/me/games', authenticate, validateLibraryQuery, profileController.handleGetMyGames);
+router.patch('/me/games/favorite/add/:gameId', authenticate, validateGameIdParam, libraryController.handleAddGameFavorite);
+router.patch('/me/games/favorite/remove/:gameId', authenticate, validateGameIdParam, libraryController.handleRemoveGameFavorite);
 router.get('/me/games/:gameId', authenticate, validateGameIdParam, libraryController.handleGetOwnedGameDetails);
 router.patch('/me/games/:gameId', authenticate, validateGameIdParam, validateGameTitleUpdate, libraryController.handleUpdateGameTitle);
 router.post('/me/games', authenticate, validateBuyGame, profileController.handleBuyGame);

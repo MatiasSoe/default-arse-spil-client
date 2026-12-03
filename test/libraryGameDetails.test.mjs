@@ -85,7 +85,8 @@ describe('libraryService - personlige spildetaljer i biblioteket', () => {
             price: 150,
             purchasedAt,
             playTimeMinutes: 145,
-            lastPlayedAt
+            lastPlayedAt,
+            isFavorite: false
         });
     });
 

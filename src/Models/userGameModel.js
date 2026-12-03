@@ -21,6 +21,10 @@ const userGameSchema = new mongoose.Schema(
             trim: true,
             default: null
         },
+        isFavorite: {
+            type: Boolean,
+            default: false
+        },
         playTimeMinutes: {
             type: Number,
             default: 0,
