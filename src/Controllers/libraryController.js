@@ -9,6 +9,15 @@ exports.getLibraryGamePage = async (_req, res) => {
     await renderView(res, 'libraryGameInfo.html', 'library');
 };
 
+exports.handleGetOwnedGameGenres = async (req, res, next) => {
+    try {
+        const genres = await libraryService.getOwnedGameGenres(req.auth.userId);
+        res.status(200).json({ genres });
+    } catch (error) {
+        next(error);
+    }
+};
+
 exports.handleGetOwnedGameDetails = async (req, res, next) => {
     try {
         const game = await libraryService.getOwnedGameDetails(

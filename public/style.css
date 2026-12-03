@@ -1087,13 +1087,14 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex: 1 1 320px;
-    max-width: 520px;
+    flex: 1 1 360px;
+    max-width: 680px;
+    flex-wrap: wrap;
 }
 
 .library-search-input {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 200px;
+    min-width: 180px;
     background-color: var(--bg-input);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -1111,6 +1112,30 @@ a {
 .library-search-input:focus {
     border-color: var(--accent-primary);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.genre-filter-select {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    min-width: 155px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.genre-filter-select:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.genre-filter-select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
 }
 
 .library-status {
@@ -1158,6 +1183,10 @@ a {
 
     .library-search-form {
         max-width: none;
+    }
+
+    .genre-filter-select {
+        flex: 1 1 150px;
     }
 }
 

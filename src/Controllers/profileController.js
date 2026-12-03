@@ -55,7 +55,8 @@ exports.handleUploadAvatar = async (req, res, next) => {
 exports.handleGetMyGames = async (req, res, next) => {
     try {
         const search = req.validatedQuery ? req.validatedQuery.search : req.query.search;
-        const games = await libraryService.getOwnedGames(req.auth.userId, search);
+        const genre = req.validatedQuery ? req.validatedQuery.genre : req.query.genre;
+        const games = await libraryService.getOwnedGames(req.auth.userId, search, genre);
         res.status(200).json({ games });
     } catch (error) {
         next(error);

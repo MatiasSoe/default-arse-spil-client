@@ -1,5 +1,6 @@
 const gameRepository = require('../Repositories/gameRepository');
 const AppError = require('../utils/AppError');
+const { normalizeGenreList } = require('../utils/genreUtils');
 
 const toPublicGame = (game) => ({
     id: game._id.toString(),
@@ -19,20 +20,36 @@ const getAllGames = async () => {
     return games.map(toPublicGame);
 };
 
-const getGamesGroupedByGenre = async (search = '') => {
+const getGamesGroupedByGenre = async (search = '', genre = '') => {
     const normalizedSearch = typeof search === 'string' ? search.trim() : '';
-    const games = normalizedSearch
-        ? await gameRepository.findByTitleSearch(normalizedSearch)
-        : await gameRepository.findAll();
+    const normalizedGenre = typeof genre === 'string' ? genre.trim() : '';
+
+    let games;
+    if (normalizedSearch && normalizedGenre) {
+        games = await gameRepository.findByTitleSearchAndGenre(normalizedSearch, normalizedGenre);
+    } else if (normalizedSearch) {
+        games = await gameRepository.findByTitleSearch(normalizedSearch);
+    } else if (normalizedGenre) {
+        games = await gameRepository.findByGenre(normalizedGenre);
+    } else {
+        games = await gameRepository.findAll();
+    }
 
     return games.reduce((grouped, game) => {
-        const genre = game.genre || 'Andet';
-        if (!grouped[genre]) {
-            grouped[genre] = [];
+        const genreKey = typeof game.genre === 'string' && game.genre.trim()
+            ? game.genre.trim()
+            : 'Andet';
+        if (!grouped[genreKey]) {
+            grouped[genreKey] = [];
         }
-        grouped[genre].push(toPublicGame(game));
+        grouped[genreKey].push(toPublicGame(game));
         return grouped;
     }, {});
+};
+
+const getAvailableGenres = async () => {
+    const rawGenres = await gameRepository.findDistinctGenres();
+    return normalizeGenreList(rawGenres);
 };
 
 const getGameById = async (id) => {
@@ -50,5 +67,6 @@ const getGameById = async (id) => {
 module.exports = {
     getAllGames,
     getGamesGroupedByGenre,
+    getAvailableGenres,
     getGameById
 };
