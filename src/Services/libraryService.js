@@ -1,6 +1,7 @@
 const userRepository = require('../Repositories/userRepository');
 const userGameRepository = require('../Repositories/userGameRepository');
 const AppError = require('../utils/AppError');
+const { normalizeGenreList } = require('../utils/genreUtils');
 
 const toOwnedGame = (userGame) => ({
     id: userGame.game_id._id.toString(),
@@ -33,19 +34,34 @@ const toOwnedGameDetails = (userGame) => ({
     lastPlayedAt: userGame.lastPlayedAt ?? null
 });
 
-exports.getOwnedGames = async (userId, search) => {
+exports.getOwnedGames = async (userId, search, genre) => {
     const user = await userRepository.getUserById(userId);
     if (!user) {
         throw new AppError('Brugeren blev ikke fundet', 404);
     }
 
     const normalizedSearch = typeof search === 'string' ? search.trim() : '';
-    const userGames = await userGameRepository.findOwnedGamesByUserId(userId, normalizedSearch);
+    const normalizedGenre = typeof genre === 'string' ? genre.trim() : '';
+    const userGames = await userGameRepository.findOwnedGamesByUserId(
+        userId,
+        normalizedSearch,
+        normalizedGenre
+    );
 
     // Filtrér evt. slettede eller ikke-matchende spil fra (hvor populate giver null)
     return userGames
         .filter((entry) => entry.game_id)
         .map(toOwnedGame);
+};
+
+exports.getOwnedGameGenres = async (userId) => {
+    const user = await userRepository.getUserById(userId);
+    if (!user) {
+        throw new AppError('Brugeren blev ikke fundet', 404);
+    }
+
+    const rawGenres = await userGameRepository.findOwnedGenresByUserId(userId);
+    return normalizeGenreList(rawGenres);
 };
 
 exports.getOwnedGameDetails = async (userId, gameId) => {

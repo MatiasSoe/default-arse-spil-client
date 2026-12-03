@@ -1,7 +1,8 @@
 const joi = require('joi');
 
 const libraryQuerySchema = joi.object({
-    search: joi.string().trim().allow('').max(100)
+    search: joi.string().trim().allow('').max(100),
+    genre: joi.string().trim().allow('').max(100)
 });
 
 const buyGameSchema = joi.object({

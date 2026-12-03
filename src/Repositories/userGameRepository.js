@@ -1,5 +1,6 @@
 const UserGame = require('../Models/userGameModel');
 const escapeRegex = require('../utils/escapeRegex');
+const { createGenreRegex } = require('../utils/genreUtils');
 
 exports.createUserGame = async (userId, gameId) => {
     return await UserGame.create({
@@ -29,22 +30,46 @@ exports.deleteByUserAndGame = async (userId, gameId) => {
     });
 };
 
-exports.findOwnedGamesByUserId = async (userId, search) => {
+exports.findOwnedGamesByUserId = async (userId, search, genre) => {
     const userGames = await UserGame.find({ user_id: userId })
         .populate('game_id')
         .sort({ purchasedAt: -1 }); //-1 sortere dem i faldende (desc)
 
-    if (!search) {
+    const normalizedSearch = typeof search === 'string' ? search.trim() : '';
+    const normalizedGenre = typeof genre === 'string' ? genre.trim() : '';
+
+    if (!normalizedSearch && !normalizedGenre) {
         return userGames;
     }
 
-    const searchRegex = new RegExp(`^${escapeRegex(search)}`, 'i'); // '^' matcher starten, 'i' er case-insensitive, escapeRegex håndterer specialtegn
+    const searchRegex = normalizedSearch ? new RegExp(`^${escapeRegex(normalizedSearch)}`, 'i') : null; // '^' matcher starten, 'i' er case-insensitive, escapeRegex håndterer specialtegn
+    const genreRegex = normalizedGenre ? createGenreRegex(normalizedGenre) : null;
+
     return userGames.filter((entry) => {
         if (!entry.game_id) return false;
-        const matchesOriginalTitle = typeof entry.game_id.title === 'string' && searchRegex.test(entry.game_id.title);
-        const matchesCustomTitle = typeof entry.customTitle === 'string' && searchRegex.test(entry.customTitle);
-        return matchesOriginalTitle || matchesCustomTitle;
+
+        if (genreRegex) {
+            const matchesGenre = typeof entry.game_id.genre === 'string' && genreRegex.test(entry.game_id.genre);
+            if (!matchesGenre) return false;
+        }
+
+        if (searchRegex) {
+            const matchesOriginalTitle = typeof entry.game_id.title === 'string' && searchRegex.test(entry.game_id.title);
+            const matchesCustomTitle = typeof entry.customTitle === 'string' && searchRegex.test(entry.customTitle);
+            if (!matchesOriginalTitle && !matchesCustomTitle) return false;
+        }
+
+        return true;
     });
+};
+
+exports.findOwnedGenresByUserId = async (userId) => {
+    const userGames = await UserGame.find({ user_id: userId })
+        .populate({ path: 'game_id', select: 'genre' });
+
+    return userGames
+        .map((entry) => entry.game_id && entry.game_id.genre)
+        .filter((genre) => typeof genre === 'string');
 };
 
 exports.updateCustomTitle = async (userId, gameId, customTitle) => {
