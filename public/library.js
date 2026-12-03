@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const searchForm = document.getElementById('library-search-form');
     const searchInput = document.getElementById('library-search-input');
+    const genreSelect = document.getElementById('library-genre-select');
     const clearBtn = document.getElementById('library-search-clear');
     const countBadge = document.getElementById('library-count');
     const statusEl = document.getElementById('library-status');
@@ -32,11 +33,52 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const getSelectedGenre = () => (genreSelect ? genreSelect.value.trim() : '');
+
     const updateClearButton = () => {
-        if (searchInput.value.trim().length > 0) {
+        if (searchInput.value.trim().length > 0 || getSelectedGenre().length > 0) {
             clearBtn.classList.remove('hidden');
         } else {
             clearBtn.classList.add('hidden');
+        }
+    };
+
+    const populateGenreDropdown = (genres) => {
+        if (!genreSelect) return;
+        const previousValue = genreSelect.value;
+
+        genreSelect.innerHTML = '';
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'Alle genrer';
+        genreSelect.appendChild(defaultOption);
+
+        for (const genre of genres) {
+            const option = document.createElement('option');
+            option.value = genre;
+            option.textContent = genre;
+            genreSelect.appendChild(option);
+        }
+
+        if (previousValue && genres.includes(previousValue)) {
+            genreSelect.value = previousValue;
+        }
+    };
+
+    const loadLibraryGenres = async () => {
+        if (!genreSelect) return;
+        try {
+            const response = await fetch('/api/profile/me/games/genres');
+            if (response.status === 401) {
+                window.location.href = '/login/';
+                return;
+            }
+            if (!response.ok) return;
+            const data = await response.json();
+            const genres = Array.isArray(data.genres) ? data.genres : [];
+            populateGenreDropdown(genres);
+        } catch (error) {
+            console.error('Fejl ved hentning af genrer til biblioteket:', error);
         }
     };
 
@@ -151,6 +193,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         grid.appendChild(fragment);
     };
+    const renderGames = (games, searchQuery, selectedGenre) => {
+        gridEl.innerHTML = '';
 
     const updateFavoritesCollapseState = () => {
         favoritesGridEl.classList.toggle('hidden', favoritesCollapsed);
@@ -167,10 +211,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (games.length === 0) {
             resultsEl.classList.add('hidden');
             emptyStateEl.classList.remove('hidden');
+            setStatus('');
 
-            if (searchQuery) {
+            if (searchQuery && selectedGenre) {
+                emptyTitleEl.textContent = `Ingen spil matcher "${searchQuery}" i genren "${selectedGenre}"`;
+                emptyTextEl.textContent = 'Prøv et andet søgeord eller vælg en anden genre.';
+                storeLinkEl.classList.add('hidden');
+                resetBtnEl.classList.remove('hidden');
+            } else if (searchQuery) {
                 emptyTitleEl.textContent = `Ingen spil matcher "${searchQuery}"`;
                 emptyTextEl.textContent = 'Søgningen finder spil, hvis titel eller nickname starter med din søgetekst. Prøv et andet søgeord.';
+                storeLinkEl.classList.add('hidden');
+                resetBtnEl.classList.remove('hidden');
+            } else if (selectedGenre) {
+                emptyTitleEl.textContent = `Ingen spil i genren "${selectedGenre}"`;
+                emptyTextEl.textContent = 'Du ejer ingen spil i denne genre lige nu.';
                 storeLinkEl.classList.add('hidden');
                 resetBtnEl.classList.remove('hidden');
             } else {
@@ -190,7 +245,12 @@ document.addEventListener('DOMContentLoaded', () => {
             searchResultsEl.classList.remove('hidden');
             favoritesSectionEl.classList.add('hidden');
             otherSectionEl.classList.add('hidden');
+        if (searchQuery && selectedGenre) {
+            setStatus(`Viser ${countText} for "${searchQuery}" i genren "${selectedGenre}"`);
+        } else if (searchQuery) {
             setStatus(`Viser ${countText} for "${searchQuery}"`);
+        } else if (selectedGenre) {
+            setStatus(`Viser ${countText} i genren "${selectedGenre}"`);
         } else {
             const favorites = games.filter((game) => game.isFavorite);
             appendGameCards(favoritesGridEl, favorites);
@@ -239,16 +299,25 @@ document.addEventListener('DOMContentLoaded', () => {
             setStatus(error.message || 'Kunne ikke opdatere favoritstatus lige nu.', true);
         }
     };
-
-    const loadLibraryGames = async (searchQuery = '') => {
+    const loadLibraryGames = async (searchQuery = '', genre = '') => {
         if (activeController) {
             activeController.abort();
         }
         activeController = new AbortController();
 
-        const trimmed = searchQuery.trim();
-        const url = trimmed
-            ? `/api/profile/me/games?search=${encodeURIComponent(trimmed)}`
+        const trimmedSearch = searchQuery.trim();
+        const trimmedGenre = genre.trim();
+        const params = new URLSearchParams();
+        if (trimmedSearch) {
+            params.set('search', trimmedSearch);
+        }
+        if (trimmedGenre) {
+            params.set('genre', trimmedGenre);
+        }
+
+        const queryString = params.toString();
+        const url = queryString
+            ? `/api/profile/me/games?${queryString}`
             : '/api/profile/me/games';
 
         setStatus('Indlæser dit bibliotek...');
@@ -267,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const games = Array.isArray(data.games) ? data.games : [];
-            renderGames(games, trimmed);
+            renderGames(games, trimmedSearch, trimmedGenre);
         } catch (error) {
             if (error.name === 'AbortError') return;
             console.error('Fejl ved indlæsning af bibliotek:', error);
@@ -282,27 +351,38 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         clearTimeout(debounceTimer);
         updateClearButton();
-        void loadLibraryGames(searchInput.value);
+        void loadLibraryGames(searchInput.value, getSelectedGenre());
     });
 
     searchInput.addEventListener('input', () => {
         updateClearButton();
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(() => {
-            void loadLibraryGames(searchInput.value);
+            void loadLibraryGames(searchInput.value, getSelectedGenre());
         }, 250);
     });
 
-    const resetSearch = () => {
+    if (genreSelect) {
+        genreSelect.addEventListener('change', () => {
+            clearTimeout(debounceTimer);
+            updateClearButton();
+            void loadLibraryGames(searchInput.value, getSelectedGenre());
+        });
+    }
+
+    const resetFilters = () => {
         clearTimeout(debounceTimer);
         searchInput.value = '';
+        if (genreSelect) {
+            genreSelect.value = '';
+        }
         updateClearButton();
-        void loadLibraryGames('');
+        void loadLibraryGames('', '');
         searchInput.focus();
     };
 
-    clearBtn.addEventListener('click', resetSearch);
-    resetBtnEl.addEventListener('click', resetSearch);
+    clearBtn.addEventListener('click', resetFilters);
+    resetBtnEl.addEventListener('click', resetFilters);
 
     favoritesToggleEl.addEventListener('click', () => {
         favoritesCollapsed = !favoritesCollapsed;
@@ -343,5 +423,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateClearButton();
-    void loadLibraryGames('');
+    void loadLibraryGenres();
+    void loadLibraryGames('', '');
 });

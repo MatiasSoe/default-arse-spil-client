@@ -14,12 +14,53 @@
 <!-- SHARED_HEADER -->
 
 <main class="main-container">
-    <section class="store-banner">
-        <h1>GAME-STORE</h1>
+    <section class="store-banner store-header">
+        <div class="library-title-group">
+            <h1>GAME-STORE</h1>
+            <span id="store-count" class="library-count"></span>
+        </div>
+
+        <form id="store-search-form" class="library-search-form" role="search">
+            <input
+                type="search"
+                id="store-search-input"
+                class="library-search-input"
+                placeholder="Søg efter titel i Game-Store..."
+                maxlength="100"
+                autocomplete="off"
+                aria-label="Søg efter spil i Game-Store"
+            >
+            <select
+                id="store-genre-select"
+                class="genre-filter-select"
+                aria-label="Filtrer efter genre i Game-Store"
+            >
+                <option value="">Alle genrer</option>
+            </select>
+            <button type="button" id="store-search-clear" class="btn btn-secondary hidden">
+                Nulstil
+            </button>
+            <button type="submit" class="btn btn-primary">
+                Søg
+            </button>
+        </form>
+
         <button class="btn btn-primary" id="add-credits-btn">+ Tilføj credits</button>
     </section>
 
+    <p id="store-status" class="library-status" role="status" aria-live="polite"></p>
+
     <div id="store-categories"></div>
+
+    <section id="store-empty" class="library-empty-state hidden">
+        <h2 id="store-empty-title">Ingen spil fundet</h2>
+        <p id="store-empty-text">Der er ingen tilgængelige spil i Game-Store lige nu.</p>
+        <div class="library-empty-actions">
+            <button id="store-reset-btn" type="button" class="btn btn-secondary hidden">
+                Vis alle spil
+            </button>
+        </div>
+    </section>
 </main>
 
 </body>
