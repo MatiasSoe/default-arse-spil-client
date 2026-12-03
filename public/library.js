@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeController = null;
     let loadedGames = [];
     let currentSearchQuery = '';
+    let currentSelectedGenre = '';
     let favoritesCollapsed = false;
 
     const setStatus = (message, isError = false) => {
@@ -115,6 +116,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         overlay.appendChild(playBtn);
         overlay.appendChild(infoBtn);
+
+        const favoriteBtn = document.createElement('button');
+        favoriteBtn.type = 'button';
+        favoriteBtn.className = 'btn favorite-toggle-button';
+        favoriteBtn.dataset.gameId = game.id ? String(game.id) : '';
+        favoriteBtn.setAttribute('aria-pressed', String(Boolean(game.isFavorite)));
+        const favoriteLabel = game.isFavorite
+            ? `Fjern ${game.title || 'spil'} fra favoritter`
+            : `Tilføj ${game.title || 'spil'} til favoritter`;
+        favoriteBtn.textContent = game.isFavorite ? '★' : '☆';
+        favoriteBtn.title = favoriteLabel;
+        favoriteBtn.setAttribute('aria-label', favoriteLabel);
+
+        cover.appendChild(favoriteBtn);
         cover.appendChild(overlay);
 
         const info = document.createElement('div');
@@ -129,23 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
         meta.className = 'game-meta';
         const metaParts = [game.genre, game.platform].filter(Boolean);
         meta.textContent = metaParts.join(' • ');
-
-        const favoriteBtn = document.createElement('button');
-        favoriteBtn.type = 'button';
-        favoriteBtn.className = 'btn btn-secondary favorite-toggle-button';
-        favoriteBtn.dataset.gameId = game.id ? String(game.id) : '';
-        favoriteBtn.setAttribute('aria-pressed', String(Boolean(game.isFavorite)));
-        favoriteBtn.textContent = game.isFavorite ? '★ Fjern favorit' : '☆ Tilføj favorit';
-        favoriteBtn.setAttribute(
-            'aria-label',
-            game.isFavorite
-                ? `Fjern ${game.title || 'spil'} fra favoritter`
-                : `Tilføj ${game.title || 'spil'} til favoritter`
-        );
+        meta.title = meta.textContent;
 
         info.appendChild(title);
         info.appendChild(meta);
-        info.appendChild(favoriteBtn);
 
         card.appendChild(cover);
         card.appendChild(info);
@@ -193,8 +195,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         grid.appendChild(fragment);
     };
-    const renderGames = (games, searchQuery, selectedGenre) => {
-        gridEl.innerHTML = '';
 
     const updateFavoritesCollapseState = () => {
         favoritesGridEl.classList.toggle('hidden', favoritesCollapsed);
@@ -202,9 +202,10 @@ document.addEventListener('DOMContentLoaded', () => {
         favoritesToggleEl.classList.toggle('is-collapsed', favoritesCollapsed);
     };
 
-    const renderGames = (games, searchQuery) => {
+    const renderGames = (games, searchQuery = '', selectedGenre = '') => {
         loadedGames = games;
         currentSearchQuery = searchQuery;
+        currentSelectedGenre = selectedGenre;
         const countText = games.length === 1 ? '1 spil' : `${games.length} spil`;
         countBadge.textContent = countText;
 
@@ -245,6 +246,16 @@ document.addEventListener('DOMContentLoaded', () => {
             searchResultsEl.classList.remove('hidden');
             favoritesSectionEl.classList.add('hidden');
             otherSectionEl.classList.add('hidden');
+        } else {
+            const favorites = games.filter((game) => game.isFavorite);
+            appendGameCards(favoritesGridEl, favorites);
+            appendGameCards(otherGridEl, games);
+            searchResultsEl.classList.add('hidden');
+            favoritesSectionEl.classList.toggle('hidden', favorites.length === 0);
+            otherSectionEl.classList.remove('hidden');
+            updateFavoritesCollapseState();
+        }
+
         if (searchQuery && selectedGenre) {
             setStatus(`Viser ${countText} for "${searchQuery}" i genren "${selectedGenre}"`);
         } else if (searchQuery) {
@@ -252,13 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (selectedGenre) {
             setStatus(`Viser ${countText} i genren "${selectedGenre}"`);
         } else {
-            const favorites = games.filter((game) => game.isFavorite);
-            appendGameCards(favoritesGridEl, favorites);
-            appendGameCards(otherGridEl, games);
-            searchResultsEl.classList.add('hidden');
-            favoritesSectionEl.classList.toggle('hidden', favorites.length === 0);
-            otherSectionEl.classList.toggle('hidden', games.length === 0);
-            updateFavoritesCollapseState();
             setStatus('');
         }
     };
@@ -269,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const shouldFavorite = !game.isFavorite;
         button.disabled = true;
-        button.textContent = 'Opdaterer...';
+        button.textContent = '…';
         setStatus(shouldFavorite ? 'Tilføjer favorit...' : 'Fjerner favorit...');
 
         try {
@@ -290,15 +294,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             game.isFavorite = data.isFavorite;
-            renderGames(loadedGames, currentSearchQuery);
+            renderGames(loadedGames, currentSearchQuery, currentSelectedGenre);
             setStatus(game.isFavorite ? 'Spillet er føjet til favoritter.' : 'Spillet er fjernet fra favoritter.');
         } catch (error) {
             console.error('Fejl ved opdatering af favoritstatus:', error);
             button.disabled = false;
-            button.textContent = game.isFavorite ? '★ Fjern favorit' : '☆ Tilføj favorit';
+            button.textContent = game.isFavorite ? '★' : '☆';
             setStatus(error.message || 'Kunne ikke opdatere favoritstatus lige nu.', true);
         }
     };
+
     const loadLibraryGames = async (searchQuery = '', genre = '') => {
         if (activeController) {
             activeController.abort();

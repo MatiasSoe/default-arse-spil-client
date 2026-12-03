@@ -15,6 +15,8 @@
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
+    --card-width: 155px;
+    --card-gap: 16px;
 }
 
 
@@ -484,21 +486,22 @@ a {
 /* ===== SPILKORT & BIBLIOTEK GRID ===== */
 .library-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fill, var(--card-width));
+    gap: var(--card-gap);
 }
 
-.library-section + .library-section {
-    margin-top: 36px;
+.library-section:not(.hidden) ~ .library-section:not(.hidden) {
+    margin-top: 32px;
 }
 
 .library-section-title {
-    font-size: 1.25rem;
-    margin-bottom: 16px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
 }
 
 .library-section-heading {
-    margin: 0 0 16px;
+    margin: 0 0 14px;
 }
 
 .library-section-toggle {
@@ -510,7 +513,7 @@ a {
     border: 1px solid var(--border-color);
     color: inherit;
     font: inherit;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
@@ -536,6 +539,8 @@ a {
 }
 
 .game-card {
+    display: flex;
+    flex-direction: column;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -575,7 +580,10 @@ a {
 }
 
 .game-info {
-    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 10px 12px;
 }
 
 .game-title {
@@ -587,17 +595,42 @@ a {
 }
 
 .game-meta {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
     margin-top: 4px;
+    min-height: 1.2em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .favorite-toggle-button {
-    display: flex;
-    width: fit-content;
-    margin: 12px auto 4px;
-    padding: 7px 10px;
-    font-size: 0.8rem;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: rgba(15, 18, 25, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1;
+    backdrop-filter: blur(4px);
+}
+
+.favorite-toggle-button:hover {
+    background-color: rgba(15, 18, 25, 0.92);
+    border-color: var(--accent-primary);
+    transform: scale(1.06);
+}
+
+.favorite-toggle-button[aria-pressed="true"] {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.65);
+    background-color: rgba(15, 18, 25, 0.88);
 }
 
 .favorite-toggle-button:focus-visible {
@@ -641,8 +674,9 @@ a {
 
 .store-row {
     display: flex;
-    gap: 16px;
+    gap: var(--card-gap);
     overflow-x: auto;
+    padding-top: 6px;
     padding-bottom: 10px;
     scrollbar-width: thin;
     scrollbar-color: var(--accent-primary) var(--bg-surface);
@@ -662,11 +696,7 @@ a {
 }
 
 .store-card {
-    flex: 0 0 155px;
-}
-
-.store-card .game-info {
-    padding: 10px 12px;
+    flex: 0 0 var(--card-width);
 }
 
 .store-price {

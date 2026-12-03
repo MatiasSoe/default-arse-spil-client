@@ -19,6 +19,7 @@ router.get('/me', authenticate, profileController.handleGetMyProfile);
 router.patch('/me', authenticate, validateUpdateData, profileController.handleUpdateProfile);
 router.patch('/me/avatar', authenticate, uploadAvatar.single('avatar'), profileController.handleUploadAvatar);
 router.get('/me/games', authenticate, validateLibraryQuery, profileController.handleGetMyGames);
+router.get('/me/games/genres', authenticate, libraryController.handleGetOwnedGameGenres);
 router.patch('/me/games/favorite/add/:gameId', authenticate, validateGameIdParam, libraryController.handleAddGameFavorite);
 router.patch('/me/games/favorite/remove/:gameId', authenticate, validateGameIdParam, libraryController.handleRemoveGameFavorite);
 router.get('/me/games/:gameId', authenticate, validateGameIdParam, libraryController.handleGetOwnedGameDetails);
@@ -27,7 +28,7 @@ router.post('/me/games', authenticate, validateBuyGame, profileController.handle
 router.post('/me/games/:gameId/play', authenticate, validateGameIdParam, validatePlayGame, libraryController.handlePlayGame);
 router.post('/me/games/:gameId/refund', authenticate, validateGameIdParam, profileController.handleRefundGame);
 router.get('/me/overview', authenticate, profileController.handleGetProfileOverview);
-router.post('/me/addCredits', authenticate, profileController.handleAddCredits)
+router.post('/me/addCredits', authenticate, profileController.handleAddCredits);
 router.get('/:id', validateId, profileController.handleGetProfileById);
 
 module.exports = router;
