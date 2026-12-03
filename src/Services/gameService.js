@@ -19,12 +19,15 @@ const getAllGames = async () => {
     return games.map(toPublicGame);
 };
 
-const getGamesGroupedByGenre = async () => {
-    const games = await gameRepository.findAll();
+const getGamesGroupedByGenre = async (search = '') => {
+    const normalizedSearch = typeof search === 'string' ? search.trim() : '';
+    const games = normalizedSearch
+        ? await gameRepository.findByTitleSearch(normalizedSearch)
+        : await gameRepository.findAll();
 
     return games.reduce((grouped, game) => {
         const genre = game.genre || 'Andet';
-        if(!grouped[genre]) {
+        if (!grouped[genre]) {
             grouped[genre] = [];
         }
         grouped[genre].push(toPublicGame(game));
@@ -38,18 +41,14 @@ const getGameById = async (id) => {
     }
 
     const game = await gameRepository.findById(id);
-    if(!game) {
+    if (!game) {
         throw new AppError('Spillet blev ikke fundet', 404);
     }
     return toPublicGame(game);
 };
 
 module.exports = {
-    getAllGames, 
-    getGamesGroupedByGenre, 
+    getAllGames,
+    getGamesGroupedByGenre,
     getGameById
 };
- 
-
-
-
