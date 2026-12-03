@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const purchasedAtEl = document.getElementById('game-purchased-at');
 
     const playBtn = document.getElementById('play-game-btn');
+    const favoriteBtn = document.getElementById('favorite-game-btn');
     const refundBtn = document.getElementById('refund-game-btn');
     const actionStatusEl = document.getElementById('game-action-status');
 
@@ -79,6 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const renderGameDetails = (game) => {
         currentGame = game;
+        favoriteBtn.textContent = game.isFavorite ? '★ Fjern favorit' : '☆ Tilføj favorit';
+        favoriteBtn.setAttribute('aria-pressed', String(Boolean(game.isFavorite)));
+        favoriteBtn.setAttribute(
+            'aria-label',
+            game.isFavorite ? 'Fjern spillet fra favoritter' : 'Tilføj spillet til favoritter'
+        );
 
         document.title = `DAMP - ${game.title}`;
         imageEl.src = game.thumbnail || '';
@@ -187,6 +194,45 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             playBtn.disabled = false;
             playBtn.textContent = 'Spil';
+        }
+    });
+
+    favoriteBtn.addEventListener('click', async () => {
+        if (!currentGameId || !currentGame) return;
+
+        const shouldFavorite = !currentGame.isFavorite;
+        favoriteBtn.disabled = true;
+        favoriteBtn.textContent = 'Opdaterer...';
+        setStatus(actionStatusEl, shouldFavorite ? 'Tilføjer favorit...' : 'Fjerner favorit...');
+
+        try {
+            const action = shouldFavorite ? 'add' : 'remove';
+            const response = await fetch(
+                `/api/profile/me/games/favorite/${action}/${encodeURIComponent(currentGameId)}`,
+                { method: 'PATCH' }
+            );
+
+            if (response.status === 401) {
+                window.location.href = '/login/';
+                return;
+            }
+
+            const data = await response.json();
+            if (!response.ok) {
+                throw new Error(data.error || 'Kunne ikke opdatere favoritstatus');
+            }
+
+            currentGame.isFavorite = data.isFavorite;
+            renderGameDetails(currentGame);
+            setStatus(actionStatusEl, currentGame.isFavorite
+                ? 'Spillet er føjet til favoritter.'
+                : 'Spillet er fjernet fra favoritter.', 'success');
+        } catch (error) {
+            console.error('Fejl ved opdatering af favoritstatus:', error);
+            favoriteBtn.textContent = currentGame.isFavorite ? '★ Fjern favorit' : '☆ Tilføj favorit';
+            setStatus(actionStatusEl, error.message || 'Kunne ikke opdatere favoritstatus', 'error');
+        } finally {
+            favoriteBtn.disabled = false;
         }
     });
 

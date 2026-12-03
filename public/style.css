@@ -488,6 +488,53 @@ a {
     gap: 22px;
 }
 
+.library-section + .library-section {
+    margin-top: 36px;
+}
+
+.library-section-title {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.library-section-heading {
+    margin: 0 0 16px;
+}
+
+.library-section-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: none;
+    border: 1px solid var(--border-color);
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease;
+}
+
+.library-section-toggle:hover {
+    background-color: var(--bg-surface-hover);
+}
+
+.library-section-toggle:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 4px;
+}
+
+.library-section-toggle-icon {
+    transition: transform 0.2s ease;
+}
+
+.library-section-toggle.is-collapsed .library-section-toggle-icon {
+    transform: rotate(-90deg);
+}
+
 .game-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -543,6 +590,19 @@ a {
     font-size: 0.8rem;
     color: var(--text-secondary);
     margin-top: 4px;
+}
+
+.favorite-toggle-button {
+    display: flex;
+    width: fit-content;
+    margin: 12px auto 4px;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+}
+
+.favorite-toggle-button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }
 
 /* ===== STORE BANNER & SPIL-RÆKKER ===== */

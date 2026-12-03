@@ -56,3 +56,19 @@ exports.handleUpdateGameTitle = async (req, res, next) => {
         next(error);
     }
 };
+
+const updateFavorite = async (req, res, next, isFavorite) => {
+    try {
+        const updateFavoriteStatus = isFavorite
+            ? libraryService.addOwnedGameFavorite
+            : libraryService.removeOwnedGameFavorite;
+        const favorite = await updateFavoriteStatus(req.auth.userId, req.params.gameId);
+        res.status(200).json({ isFavorite: favorite });
+    } catch (error) {
+        next(error);
+    }
+};
+
+exports.handleAddGameFavorite = (req, res, next) => updateFavorite(req, res, next, true);
+
+exports.handleRemoveGameFavorite = (req, res, next) => updateFavorite(req, res, next, false);

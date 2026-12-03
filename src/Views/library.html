@@ -48,7 +48,33 @@
 
     <p id="library-status" class="library-status" role="status" aria-live="polite"></p>
 
-    <section id="library-grid" class="library-grid" aria-label="Dine spil"></section>
+    <div id="library-results" class="library-results">
+        <section id="library-search-results" class="library-section hidden" aria-label="Søgeresultater">
+            <h2 class="library-section-title">Søgeresultater</h2>
+            <div id="library-search-grid" class="library-grid"></div>
+        </section>
+
+        <section id="library-favorites-section" class="library-section hidden" aria-label="Favoritter">
+            <h2 class="library-section-heading">
+                <button
+                    type="button"
+                    id="library-favorites-toggle"
+                    class="library-section-toggle"
+                    aria-expanded="true"
+                    aria-controls="library-favorites-grid"
+                >
+                    <span>Favoritter</span>
+                    <span class="library-section-toggle-icon" aria-hidden="true">⌄</span>
+                </button>
+            </h2>
+            <div id="library-favorites-grid" class="library-grid"></div>
+        </section>
+
+        <section id="library-other-section" class="library-section hidden" aria-label="Alle spil">
+            <h2 class="library-section-title">Alle spil</h2>
+            <div id="library-other-grid" class="library-grid"></div>
+        </section>
+    </div>
 
     <section id="library-empty" class="library-empty-state hidden">
         <h2 id="library-empty-title">Dit bibliotek er tomt</h2>

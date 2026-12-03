@@ -13,7 +13,8 @@ const toOwnedGame = (userGame) => ({
     platform: userGame.game_id.platform,
     purchasedAt: userGame.purchasedAt,
     playTimeMinutes: userGame.playTimeMinutes ?? 0,
-    lastPlayedAt: userGame.lastPlayedAt ?? null
+    lastPlayedAt: userGame.lastPlayedAt ?? null,
+    isFavorite: userGame.isFavorite ?? false
 });
 
 const toOwnedGameDetails = (userGame) => ({
@@ -31,7 +32,8 @@ const toOwnedGameDetails = (userGame) => ({
     price: userGame.game_id.price,
     purchasedAt: userGame.purchasedAt,
     playTimeMinutes: userGame.playTimeMinutes ?? 0,
-    lastPlayedAt: userGame.lastPlayedAt ?? null
+    lastPlayedAt: userGame.lastPlayedAt ?? null,
+    isFavorite: userGame.isFavorite ?? false
 });
 
 exports.getOwnedGames = async (userId, search, genre) => {
@@ -114,4 +116,29 @@ exports.updateOwnedGameTitle = async (userId, gameId, newTitle) => {
     }
 
     return toOwnedGameDetails(updatedUserGame);
+};
+
+const updateOwnedGameFavoriteStatus = async (userId, gameId, isFavorite) => {
+    const updatedUserGame = await userGameRepository.updateFavoriteStatus(userId, gameId, isFavorite);
+    if (updatedUserGame) {
+        return updatedUserGame.isFavorite;
+    }
+
+    const userGame = await userGameRepository.findByUserAndGame(userId, gameId);
+    if (!userGame) {
+        throw new AppError('Spillet blev ikke fundet i dit bibliotek', 404);
+    }
+
+    const message = isFavorite
+        ? 'Spillet er allerede favorit i dit bibliotek'
+        : 'Spillet er ikke favorit i dit bibliotek';
+    throw new AppError(message, 400);
+};
+
+exports.addOwnedGameFavorite = async (userId, gameId) => {
+    return updateOwnedGameFavoriteStatus(userId, gameId, true);
+};
+
+exports.removeOwnedGameFavorite = async (userId, gameId) => {
+    return updateOwnedGameFavoriteStatus(userId, gameId, false);
 };
