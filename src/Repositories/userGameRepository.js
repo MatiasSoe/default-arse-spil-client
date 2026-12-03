@@ -1,6 +1,5 @@
 const UserGame = require('../Models/userGameModel');
-
-const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegex = require('../utils/escapeRegex');
 
 exports.createUserGame = async (userId, gameId) => {
     return await UserGame.create({
