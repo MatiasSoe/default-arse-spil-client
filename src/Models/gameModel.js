@@ -10,7 +10,15 @@ const gameSchema = new mongoose.Schema({
     publisher: String,
     developer: String,
     release_date: String,
-    price: { type: Number, default: 150 }
+    price: {
+        type: Number,
+        required: true,
+        min: [0, 'Prisen kan ikke være mindre end 0'],
+        validate: {
+            validator: value => Number.isInteger(value),
+            message: 'Prisen skal være et heltal'
+        }
+    }
 });
 
 module.exports = mongoose.models.Game || mongoose.model('Game', gameSchema);

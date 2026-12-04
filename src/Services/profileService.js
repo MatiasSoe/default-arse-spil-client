@@ -35,13 +35,6 @@ exports.getProfile = async (userId) => {
     return toProfile(user);
 };
 
-exports.UpdateUser = async (description, userId) => {
-    const updatedUser = await userRepository.updateUser({ description }, userId);
-    if (!updatedUser) {
-        throw new AppError('Karakteren blev ikke opdateret');
-    }
-    return toProfile(updatedUser);
-};
 
 exports.UpdateProfile = async (profileData, userId) => {
     const dataToUpdate = { ...profileData };
