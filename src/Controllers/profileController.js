@@ -24,16 +24,6 @@ exports.handleGetProfileById = async (req, res, next) => {
 };
 
 
-exports.handleUpdateDescription = async (req, res, next) => {
-    try {
-
-        const profile = await profileService.UpdateUser(req.body.description, req.auth.userId);
-        res.status(200).json({ profile });
-    } catch (error) {
-        next(error);
-    }
-};
-
 exports.handleUpdateProfile = async (req, res, next) => {
     try {
         const profile = await profileService.UpdateProfile(req.body, req.auth.userId);

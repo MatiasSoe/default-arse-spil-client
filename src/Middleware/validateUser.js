@@ -5,7 +5,7 @@ const AppError = require('../utils/AppError')
 function validateUserData(req, res, next) {
     const name = req.body?.username?.trim();
     const email = req.body?.email?.trim();
-    const password = req.body?.password.trim();
+    const password = req.body?.password?.trim();
 
     if (typeof name !== 'string') { // sikrer at name er en string - ingen numbers
         return res.status(400).json({
