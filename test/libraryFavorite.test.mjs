@@ -34,7 +34,8 @@ const createUserAndGame = async () => {
     const game = await Game.create({
         title: "Test Game",
         thumbnail: "https://example.com/game.png",
-        genre: "Action"
+        genre: "Action",
+        price: 100
     });
 
     return {user, game};

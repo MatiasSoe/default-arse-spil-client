@@ -1,14 +1,19 @@
 const joi = require('joi');
+const { validatePassword } = require('../utils/passwordPolicy');
 
 const registerSchema = joi.object({
     username: joi.string().trim().min(3).max(30).required(),
     email: joi.string().trim().email().required(),
-    password: joi.string().min(8).max(128).required()
+    password: joi.string().required().custom((password, helpers) =>
+        validatePassword(password, helpers, { requireMinimum: true })
+    )
 });
 
 const loginSchema = joi.object({
     email: joi.string().trim().email().required(),
-    password: joi.string().required()
+    password: joi.string().required().custom((password, helpers) =>
+        validatePassword(password, helpers)
+    )
 });
 
 exports.validateRegister = (req, res, next) => {

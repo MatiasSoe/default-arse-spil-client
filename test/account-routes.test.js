@@ -55,6 +55,36 @@ describe('account routes', () => {
         expect(registerSpy).not.toHaveBeenCalled();
     });
 
+    it('POST /api/account/register afviser adgangskoder over 72 UTF-8-bytes', async () => {
+        const registerSpy = vi.spyOn(accountService, 'register');
+
+        const response = await request(app)
+            .post('/api/account/register')
+            .send({
+                username: 'Alice',
+                email: 'alice@example.com',
+                password: 'å'.repeat(37)
+            });
+
+        expect(response.status).toBe(400);
+        expect(response.body.error).toContain('72');
+        expect(registerSpy).not.toHaveBeenCalled();
+    });
+
+    it('POST /api/account/login afviser adgangskoder over 72 UTF-8-bytes', async () => {
+        const loginSpy = vi.spyOn(accountService, 'login');
+
+        const response = await request(app)
+            .post('/api/account/login')
+            .send({
+                email: 'alice@example.com',
+                password: 'å'.repeat(37)
+            });
+
+        expect(response.status).toBe(400);
+        expect(loginSpy).not.toHaveBeenCalled();
+    });
+
     it('POST /api/account/register returnerer 409 ved duplicate email', async () => {
         vi.spyOn(accountService, 'register')
             .mockRejectedValue(new AppError('Der findes allerede en bruger med denne email', 409));

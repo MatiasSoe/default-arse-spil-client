@@ -16,7 +16,7 @@ const errorHandler = require("./Middleware/errorHandler")
 const app = express();
 
 app.use(morgan("dev"));
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 app.use('/api/games', gameRouter);
 app.use('/api/account', accountRoutes);

@@ -38,7 +38,8 @@ async function setupOwnedGame() {
     const game = await Game.create({
         title: "Original Game Title",
         thumbnail: "https://example.com/img.png",
-        genre: "RPG"
+        genre: "RPG",
+        price: a100
     });
 
     await UserGame.create({
