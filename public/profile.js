@@ -1,5 +1,6 @@
 const ALLOWED_AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024; // 2 MB
+const MAX_PASSWORD_BYTES = 72;
 
 document.addEventListener('DOMContentLoaded', () => {
     const avatarPreview = document.getElementById('avatar-preview');
@@ -181,16 +182,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const username = usernameInput.value.trim();
         const email = emailInput.value.trim();
         const description = descriptionInput.value.trim();
-        const password = passwordInput.value.trim();
-        const passwordRepeat = passwordRepeatInput.value.trim();
+        const password = passwordInput.value;
+        const passwordRepeat = passwordRepeatInput.value;
 
         if (password || passwordRepeat) {
             if (password !== passwordRepeat) {
                 setStatus(profileStatus, 'Adgangskoderne er ikke ens.', 'error');
                 return;
             }
-            if (password.length < 8 || password.length > 30) {
-                setStatus(profileStatus, 'Adgangskoden skal være mellem 8 og 30 tegn.', 'error');
+            if (password.length < 8) {
+                setStatus(profileStatus, 'Adgangskoden skal være mindst 8 tegn.', 'error');
+                return;
+            }
+            if (new TextEncoder().encode(password).length > MAX_PASSWORD_BYTES) {
+                setStatus(profileStatus, `Adgangskoden må højst fylde ${MAX_PASSWORD_BYTES} bytes.`, 'error');
                 return;
             }
         }
