@@ -55,6 +55,54 @@ describe('account routes', () => {
         expect(registerSpy).not.toHaveBeenCalled();
     });
 
+    it('POST /api/account/register tillader password på præcis 72 UTF-8 bytes', async () => {
+        const safeUser = { id: '507f1f77bcf86cd799439011', username: 'Alice', email: 'alice@example.com' };
+        const registerSpy = vi.spyOn(accountService, 'register').mockResolvedValue(safeUser);
+        const password72Bytes = 'æ'.repeat(36);
+
+        const response = await request(app)
+            .post('/api/account/register')
+            .send({
+                username: 'Alice',
+                email: 'alice@example.com',
+                password: password72Bytes
+            });
+
+        expect(response.status).toBe(201);
+        expect(registerSpy).toHaveBeenCalledWith({
+            username: 'Alice',
+            email: 'alice@example.com',
+            password: password72Bytes
+        });
+    });
+
+    it('POST /api/account/register afviser password over 72 UTF-8 bytes', async () => {
+        const registerSpy = vi.spyOn(accountService, 'register');
+
+        const asciiTooLong = await request(app)
+            .post('/api/account/register')
+            .send({
+                username: 'Alice',
+                email: 'alice@example.com',
+                password: 'a'.repeat(73)
+            });
+
+        expect(asciiTooLong.status).toBe(400);
+        expect(asciiTooLong.body.error).toBe('Adgangskoden må højst fylde 72 bytes');
+
+        const utf8TooLong = await request(app)
+            .post('/api/account/register')
+            .send({
+                username: 'Alice',
+                email: 'alice@example.com',
+                password: 'æ'.repeat(37)
+            });
+
+        expect(utf8TooLong.status).toBe(400);
+        expect(utf8TooLong.body.error).toBe('Adgangskoden må højst fylde 72 bytes');
+        expect(registerSpy).not.toHaveBeenCalled();
+    });
+
     it('POST /api/account/register returnerer 409 ved duplicate email', async () => {
         vi.spyOn(accountService, 'register')
             .mockRejectedValue(new AppError('Der findes allerede en bruger med denne email', 409));
