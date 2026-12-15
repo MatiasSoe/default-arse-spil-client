@@ -125,6 +125,7 @@ Resultat: 201 Created
 }
 ```
 # Ekstern API
+https://www.freetogame.com/api/games
 
 # Login og JWT
 
