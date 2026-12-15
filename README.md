@@ -1,3 +1,49 @@
+# Sådan starter du applikationen
+
+## Forudsætninger
+- [Node.js](https://nodejs.org/) (version 18 eller nyere)
+- En kørende MongoDB-database (lokalt eller via f.eks. MongoDB Atlas)
+
+## 1. Installer afhængigheder
+```bash
+npm install
+```
+
+## 2. Opret `.env`-fil
+Opret en `.env`-fil i rodmappen af projektet med følgende miljøvariabler:
+
+```env
+MONGO_URI=mongodb://localhost:27017/spil-client
+JWT_SECRET=<mindst-32-tegn-lang-hemmelig-nøgle>
+PORT=3000
+```
+
+- `MONGO_URI` *(eller `MONGODB_URI`)*: Forbindelsesstreng til din MongoDB-database.
+- `JWT_SECRET`: Påkrævet hemmelig nøgle på mindst 32 tegn (serveren starter ikke uden den). Du kan generere én med:
+  ```powershell
+  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+  ```
+- `PORT`: Valgfri (standard er `3000`).
+
+## 3. (Valgfrit) Fyld databasen med spil
+Hvis databasen er tom, kan du importere spil fra FreeToGame API'et til MongoDB:
+
+```bash
+node FillDatabaseWithGames/seedGames.js
+```
+
+## 4. Start serveren
+```bash
+node server.js
+```
+
+Når serveren kører, kan applikationen åbnes i browseren på `http://localhost:3000` (eller den port, du har angivet i `PORT`).
+
+## Kør tests
+```bash
+npm test
+```
+
 # Arkitektur og mappestruktur
 ```
 project-root/
