@@ -39,7 +39,7 @@ node server.js
 
 Når serveren kører, kan applikationen åbnes i browseren på `http://localhost:3000` (eller den port, du har angivet i `PORT`).
 
-## Kør tests
+## (Valgfrit)Kør tests
 ```bash
 npm test
 ```
