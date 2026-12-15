@@ -13,7 +13,7 @@ npm install
 Opret en `.env`-fil i rodmappen af projektet med følgende miljøvariabler:
 
 ```env
-MONGO_URI=mongodb://localhost:27017/spil-client
+MONGO_URI=mongodb://localhost:27017/damp
 JWT_SECRET=<mindst-32-tegn-lang-hemmelig-nøgle>
 PORT=3000
 ```
